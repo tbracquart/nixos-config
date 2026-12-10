@@ -105,9 +105,9 @@ Les outils d'administration système communs restent dans `common/system` lorsqu
 - **Éditeur** : Geany
 - **Monitoring** : btop
 - **Informations système** : Fastfetch
-- **Navigateur** : Firefox, installé sans personnalisation déclarative
+- **Navigateur** : Firefox, installé via Home Manager, en français — avec Proton Pass pour Thibaut
 
-Les extensions, thèmes et profils personnels de Firefox ne sont pas gérés par le dépôt. La connexion au compte Firefox reste une opération personnelle après une réinstallation.
+Proton Pass est installé déclarativement pour Thibaut via Home Manager ; les autres extensions, thèmes et profils personnels de Firefox ne sont pas gérés par le dépôt. La connexion au compte Firefox reste une opération personnelle après une réinstallation.
 
 ## 🔐 Authentification faciale
 
