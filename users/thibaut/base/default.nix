@@ -31,5 +31,6 @@
     ./packages.nix
     ./git.nix
     ./fish.nix
+    ./firefox.nix
   ];
 }
