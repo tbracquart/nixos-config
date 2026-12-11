@@ -44,6 +44,15 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Branche cachix : elle pointe vers le dernier commit dont CI a
+    # construit les binaires, pour éviter de compiler Umbriel en local.
+    # Ne pas faire suivre nixpkgs : Umbriel doit utiliser le nixpkgs
+    # verrouillé contre lequel il a été construit, sinon les chemins
+    # du store ne correspondent plus au cache binaire (doc officielle).
+    # Le cache https://noctalia.cachix.org est déjà dans nixConfig
+    # ci-dessus et dans common/system/caches.nix, il n'y a rien à y ajouter.
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
   outputs = { nixpkgs, ... }@inputs:

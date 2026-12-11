@@ -34,7 +34,7 @@ Chaque PR destinée à être publiée doit donc porter un label indiquant explic
 
 | Hôte | Configuration |
 |---|---|
-| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, noyau CachyOS BORE, Hyprland + Noctalia |
+| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, noyau CachyOS BORE, Hyprland + Noctalia, Umbriel 1.0 en test (choix de session à la connexion, Hyprland conservé en secours) |
 | **V145-15AST** | Lenovo V145-15AST — NixOS unstable, systemd-boot, Plasma 6 |
 
 Home Manager est intégré aux deux configurations. Thibaut est configuré sur les deux machines et Quentin sur le V145.
