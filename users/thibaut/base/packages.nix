@@ -36,13 +36,13 @@ in
     fresh-editor
     gimp
     libreoffice
-    nemo-with-extensions
     peazip
     ripgrep
     tree
     udiskie
     ytmdesktop
   ]) ++ [
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs
   ];

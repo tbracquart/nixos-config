@@ -26,7 +26,7 @@ hl.monitor({
 ---- MY PROGRAMS ----
 ---------------------
 local terminal    = "alacritty"
-local fileManager = "nemo"
+local fileManager = "luciole"
 local menu        = ""
 
 -------------------
