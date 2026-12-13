@@ -101,7 +101,7 @@ Les outils d'administration système communs restent dans `common/system` lorsqu
 
 - **Shell** : Fish
 - **Terminal** : Alacritty
-- **Gestionnaire de fichiers** : Nemo
+- **Gestionnaire de fichiers** : Luciole
 - **Éditeur** : Geany
 - **Monitoring** : btop
 - **Informations système** : Fastfetch

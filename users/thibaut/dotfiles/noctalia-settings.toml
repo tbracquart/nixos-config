@@ -156,7 +156,7 @@ widget_order = [
 active_monitor_only = true
 background_opacity = 0.5999999865889549
 enabled = true
-pinned = [ "firefox", "nemo", "Alacritty", "Helix", "fresh-editor", "firefox.webapp-e6764fec-2ff6-4b9e-9500-cf8a26cc4e92" ]
+pinned = [ "firefox", "luciole", "Alacritty", "Helix", "fresh-editor", "firefox.webapp-e6764fec-2ff6-4b9e-9500-cf8a26cc4e92" ]
 reserve_space = false
 show_dots = true
 smart_auto_hide = true
@@ -397,7 +397,7 @@ settings_show_advanced = false
 settings_window_translucent = true
 
     [shell.launcher]
-    pinned = [ "firefox", "nemo", "Alacritty", "org.x.editor", "btop", "Helix", "fresh-editor" ]
+    pinned = [ "firefox", "luciole", "Alacritty", "org.x.editor", "btop", "Helix", "fresh-editor" ]
 
         [shell.launcher.providers.panels]
         global = false
