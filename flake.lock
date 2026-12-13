@@ -102,11 +102,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797188661,
-        "narHash": "sha256-SAf3B4pmGc9syLqQRmPGvgqsCskWe927/4aQ6hqin7U=",
+        "lastModified": 1797179572,
+        "narHash": "sha256-75o53DuRrbF3Hs3qiBxJW506fXziW+Cy66MymC0CQUg=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "4a9bc912373868181d128f52607aaf5bc38c50e3",
+        "rev": "41d7b2ac1aee1fe6e6b40c0bd296c43e4b8864c0",
         "type": "github"
       },
       "original": {
@@ -191,7 +191,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
+    "nixpkgs_4": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
@@ -254,7 +254,7 @@
     },
     "umbriel": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_4",
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
