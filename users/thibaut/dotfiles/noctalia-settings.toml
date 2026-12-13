@@ -5,7 +5,7 @@ enable_overdrive = true
 enable_sounds = true
 
 [bar.default]
-background_opacity = 0.59999998658895493
+background_opacity = 0.5999999865889549
 capsule = true
 capsule_radius = 10
 center = [ "notifications", "clipboard", "clock", "media", "widget_2", "notes" ]
@@ -103,7 +103,7 @@ widget_order = [
         [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
         background = true
         background_color = "surface"
-        background_opacity = 0.80000000000000004
+        background_opacity = 0.8
         background_padding = 10
         background_radius = 12
         center_text = true
@@ -154,7 +154,7 @@ widget_order = [
 
 [dock]
 active_monitor_only = true
-background_opacity = 0.59999998658895493
+background_opacity = 0.5999999865889549
 enabled = true
 pinned = [ "firefox", "nemo", "Alacritty", "Helix", "fresh-editor", "firefox.webapp-e6764fec-2ff6-4b9e-9500-cf8a26cc4e92" ]
 reserve_space = false
@@ -358,12 +358,12 @@ widget_order = [
         color = "surface"
 
 [notification]
-background_opacity = 0.59999998658895493
+background_opacity = 0.5999999865889549
 keep_dismissed_in_history = false
 position = "top_center"
 
 [osd]
-background_opacity = 0.59999998658895493
+background_opacity = 0.5999999865889549
 
 [plugin_settings."avivbintangaringga/nix-monitor"]
 clean_command = "sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d && sudo nix store gc"
@@ -564,16 +564,16 @@ directory = "~/Images/Fonds d'écran"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-11-r1796990327.jpg"
+    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-13-r1797170303.jpg"
 
     [wallpaper.last]
-    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-11-r1796990327.jpg"
+    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-13-r1797170303.jpg"
 
     [wallpaper.monitors.WAYLAND-1]
     path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-11-21.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-11-r1796990327.jpg"
+    path = "/home/thibaut/Images/Fonds d'écran/daily-wallpaper/bing-fr-fr-2026-12-13-r1797170303.jpg"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
