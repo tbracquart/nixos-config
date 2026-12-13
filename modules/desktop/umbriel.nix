@@ -10,8 +10,6 @@ in
     "le compositeur Wayland Umbriel";
 
   config = lib.mkIf cfg.enable {
-    services.libinput.enable = true;
-
     # Le module Umbriel installe le compositeur, enregistre sa session
     # auprès du gestionnaire d'affichage, active le support graphique
     # et configure xdg-desktop-portal-umbriel pour le partage d'écran.
@@ -20,10 +18,11 @@ in
     #
     # Pas de configuration déclarative ici : la configuration Umbriel
     # reste un fichier TOML dans le dépôt, comme Noctalia
-    # (users/thibaut/dotfiles/noctalia-settings.toml). Pour ce premier
-    # test, aucun fichier n'est ajouté : sans
-    # ~/.config/umbriel/config.toml, Umbriel charge sa configuration
-    # empaquetée, et Noctalia démarre via son service systemd existant.
+    # (users/thibaut/dotfiles/noctalia-settings.toml).
     programs.umbriel.enable = true;
+
+    # Noctalia vit dans son module commun, activé ici comme dans
+    # Hyprland : Umbriel fonctionne donc aussi sans Hyprland.
+    my.desktop.noctalia.enable = true;
   };
 }

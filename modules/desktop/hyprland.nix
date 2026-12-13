@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, lib, ... }:
 
 let
   cfg = config.my.desktop.hyprland;
@@ -8,23 +8,9 @@ in
     "le gestionnaire de fenêtres Hyprland";
 
   config = lib.mkIf cfg.enable {
-    services.libinput.enable = true;
-
     programs.hyprland.enable = true;
 
-    programs.noctalia = {
-      enable = true;
-      systemd.enable = true;
-      recommendedServices.enable = true;
-    };
-
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      settings = {
-        output.scale = 1;
-        keyboard.layout = "fr";
-        auth.allow_empty_password = true;
-      };      
-    };
+    # Noctalia vit dans son module commun, activé ici comme dans Umbriel.
+    my.desktop.noctalia.enable = true;
   };
 }
