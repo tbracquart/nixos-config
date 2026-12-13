@@ -29,6 +29,11 @@
 
     freesmlauncher.url = "github:FreesmTeam/FreesmLauncher/develop";
 
+    # Luciole, gestionnaire de fichiers de l'équipe Noctalia. Branche cachix
+    # pour utiliser les binaires précompilés, sans follows pour garder les
+    # chemins du cache valides.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
