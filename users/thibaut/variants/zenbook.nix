@@ -9,6 +9,10 @@
     config.lib.file.mkOutOfStoreSymlink
       "${config.my.flakePath}/users/thibaut/dotfiles/hyprland.lua";
 
+  home.file.".config/umbriel/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.my.flakePath}/users/thibaut/dotfiles/umbriel-config.toml";
+
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
