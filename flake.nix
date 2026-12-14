@@ -25,8 +25,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    flake-utils.url = "github:numtide/flake-utils";
-
     freesmlauncher.url = "github:FreesmTeam/FreesmLauncher/develop";
 
     # Luciole, gestionnaire de fichiers de l'équipe Noctalia. Branche cachix
