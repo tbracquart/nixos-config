@@ -1,0 +1,688 @@
+# Configuration Umbriel de Thibaut — ZenBook-13, NixOS unstable.
+# Cinq espaces flottants, cinq en dwindle, animations en ressort doux,
+# effets fournis, scratchpads nommés. Clavier AZERTY.
+# Noctalia est lancé par systemd : aucun autostart ici.
+# Pas de [colors] : le template Noctalia écrit noctalia.toml.
+
+# Effets fournis par le module NixOS, en include optionnel.
+[include.optional]
+files = [
+  "/run/current-system/sw/share/umbriel/effects/border/pulse/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/border/audio/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/animation/reveal/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/animation/squash/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/animation/workspace_wipe/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/cursor/trail/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/cursor/trail-path/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/cursor/glow/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/window/scanlines/effect.toml",
+  "/run/current-system/sw/share/umbriel/effects/screen/vignette/effect.toml",
+  "noctalia.toml",
+]
+
+# --- Général -----------------------------------------------------------------
+
+[general]
+show_cheatsheet = false
+focus_on_activate = true
+attach_modal_dialogs = true
+
+[environment]
+XCURSOR_SIZE = "24"
+QT_QPA_PLATFORM = "wayland"
+MOZ_ENABLE_WAYLAND = "1"
+NIXOS_OZONE_WL = "1"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SDL_VIDEODRIVER = "wayland"
+
+# --- Espaces de travail --------------------------------------------------------
+# Liste fixe sur l'écran du ZenBook : exactement dix espaces, pas de onzième.
+# f1 à f5 en flottant (stacking), d1 à d5 en dwindle.
+
+[workspaces]
+empty_above = false
+
+[output.eDP-1]
+workspace_axis = "horizontal"
+workspaces = ["f1", "f2", "f3", "f4", "f5", "d1", "d2", "d3", "d4", "d5"]
+
+[[workspace]]
+name = "f1"
+order = 1
+layout.mode = "stacking"
+layout.gap = 12
+
+[[workspace]]
+name = "f2"
+order = 2
+layout.mode = "stacking"
+layout.gap = 12
+
+[[workspace]]
+name = "f3"
+order = 3
+layout.mode = "stacking"
+layout.gap = 12
+
+[[workspace]]
+name = "f4"
+order = 4
+layout.mode = "stacking"
+layout.gap = 12
+
+[[workspace]]
+name = "f5"
+order = 5
+layout.mode = "stacking"
+layout.gap = 12
+
+[[workspace]]
+name = "d1"
+order = 6
+layout.mode = "dwindle"
+layout.gap = 10
+
+[[workspace]]
+name = "d2"
+order = 7
+layout.mode = "dwindle"
+layout.gap = 10
+
+[[workspace]]
+name = "d3"
+order = 8
+layout.mode = "dwindle"
+layout.gap = 10
+
+[[workspace]]
+name = "d4"
+order = 9
+layout.mode = "dwindle"
+layout.gap = 10
+
+[[workspace]]
+name = "d5"
+order = 10
+layout.mode = "dwindle"
+layout.gap = 10
+
+# --- Dispositions --------------------------------------------------------------
+
+[layout]
+mode = "dwindle"
+gap = 10
+extent_presets = [0.333, 0.5, 0.667, 0.85]
+new_exits_fullscreen = ["floating", "pinned"]
+client_maximize = "column"
+
+[layout.dwindle]
+preserve_split = true
+new_toward_cursor = true
+
+[layout.stacking]
+drop_zones = true
+
+[layout.stacking.drop_zone_actions]
+top = "maximize"
+
+[layout.scrolling]
+default_extent_fraction = 0.55
+center_underfull_strip = true
+center_focused = "on_overflow"
+center_on_overview_select = true
+scroll_step = 80
+
+[layout.master]
+position = "center"
+default_width_fraction = 0.55
+new_on_top = true
+new_becomes_master = false
+
+[layout.tabs]
+default_display = "normal"
+new_tab_position = "after_active"
+wrap_focus = true
+scroll_switches_tabs = true
+middle_click_closes = true
+
+# --- Apparence -----------------------------------------------------------------
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 1
+corner_radius = 16
+drag_opacity = 0.82
+opaque_fullscreen = false
+
+# Flou complet, pas le cache optimisé : le fond d'écran est dessiné par
+# Noctalia. Demandes des applications ignorées, certaines coupent le flou.
+[appearance.blur]
+enabled = true
+client_requests = false
+optimized = false
+passes = 3
+radius = 6
+noise = 0.015
+brightness = 0.95
+contrast = 0.95
+saturation = 1.15
+
+[appearance.shadow]
+enabled = true
+softness = 18
+offset_x = 0
+offset_y = 6
+
+# Barres de titre éteintes en général, allumées en stacking par une règle.
+[appearance.title_bar]
+mode = "off"
+height = 30
+title_align = "center"
+button_position = "right"
+buttons = ["minimize", "maximize", "close"]
+button_gap = 6
+button_corner_radius = 100
+button_glyph = "hover"
+button_background = true
+
+[appearance.tab_bar]
+style = "titles"
+position = "top"
+height = 28
+padding = 10
+tab_gap = 4
+title_format = "{title}"
+title_align = "center"
+visible = true
+hide_when_single = true
+overflow = "shrink"
+
+# --- Effets --------------------------------------------------------------------
+
+[effects]
+border = "pulse"
+cursor = "trail"
+screen = "vignette"
+max_fps = 0
+in_capture = false
+border_unfocused = false
+
+[effects.pool.bordures]
+kind = "border"
+choose = ["pulse", "audio"]
+selection = "unused_first"
+
+[effects.pool.curseurs]
+kind = "cursor"
+choose = ["trail", "trail-path", "glow"]
+selection = "round_robin"
+
+# --- Vue d'ensemble --------------------------------------------------------------
+
+[overview]
+zoom = 0.55
+scroll_factor_horizontal = 1.2
+scroll_factor_vertical = 1.2
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+titles = true
+close_buttons = true
+shortcut_keys = "1234567890"
+
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+
+# --- Entrées -------------------------------------------------------------------
+
+[input]
+client_window_drag = true
+window_drag_toggle = "floating"
+mod_right_double_click = "maximize"
+tiled_edge_resize = true
+middle_click_paste = false
+
+[input.drag_edge_scroll]
+enabled = true
+trigger_zone = 36
+delay_ms = 80
+max_speed = 1600.0
+
+[input.keyboard]
+layout = "fr"
+options = "compose:ralt"
+repeat_rate = 35
+repeat_delay = 300
+numlock_toggle = true
+track_layout = "global"
+
+# Clic droit dans le coin inférieur droit, plus le tap à deux doigts.
+[input.touchpad]
+tap = true
+tap_and_drag = true
+drag_lock = "timeout"
+natural_scroll = true
+sensitivity = 0.15
+scroll_factor = 1.2
+disable_while_typing = true
+scroll_method = "two_finger"
+click_method = "button_areas"
+tap_button_map = "left_right_middle"
+
+[input.touchpad.gestures.three_finger]
+up = "workspaces"
+down = "workspaces"
+left = "workspaces"
+right = "workspaces"
+
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "overview"
+right = "overview_spread"
+
+[input.mouse]
+natural_scroll = false
+accel_profile = "adaptive"
+sensitivity = 0.0
+
+[input.cursor]
+size = 24
+hardware_cursor = true
+follows_focus = false
+warp_on_open = false
+hide_when_typing = true
+hide_timeout_ms = 8000
+hide_on_touch = true
+
+# Le focus suit la souris sans faire passer les fenêtres devant.
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+refocus_raises = true
+
+# --- Scratchpads -----------------------------------------------------------------
+# Terminal et fichiers modaux, moniteur collant sans fond sombre.
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "alacritty"
+hide_when_empty = true
+proportional_size = true
+layout.mode = "dwindle"
+layout.struts = { left = 240, right = 240, top = 90, bottom = 90 }
+
+[[scratchpad]]
+name = "fichiers"
+spawn_when_empty = "luciole"
+capture_launches = false
+hide_when_empty = true
+proportional_size = true
+
+[[scratchpad]]
+name = "monitor"
+spawn_when_empty = "alacritty -e btop"
+hide_when_empty = true
+modal = false
+sticky = true
+
+# --- Règles de fenêtres ------------------------------------------------------------
+# Aucune application assignée à un espace.
+
+# Transparence et flou partout.
+[[window_rule]]
+blur = true
+blur_client_requests = false
+blur_optimized = false
+blur_popups = true
+blur_ignore_alpha = 0.01
+
+[[window_rule]]
+match.is_focused = true
+opacity = 0.85
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.75
+
+# Barres de titre en stacking seulement.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+# Scratchpads : bordure ambrée et scanlines CRT.
+[[window_rule]]
+match.is_scratchpad = true
+border_width = 3
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#8A6D3BFF"
+window_effect = "scanlines"
+
+# Fenêtre seule : bordures effacées.
+[[window_rule]]
+match.is_only_window = true
+border_width = 0
+outer_border_width = 0
+
+# Dialogues : seulement un bouton fermer.
+[[window_rule]]
+match.is_dialog = true
+title_bar_buttons = ["close"]
+
+# Panneaux Noctalia flottants à taille prévisible.
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+# Image dans l'image épinglée en bas à droite, sans effet de bordure.
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+border_effect = "off"
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# --- Règles de couches -------------------------------------------------------------
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# --- Animations --------------------------------------------------------------------
+# Ressorts nommés, doux, sans rebond excessif.
+
+[animation.springs]
+doux = { damping = 0.95, stiffness = 300 }
+pose = { damping = 1.0, stiffness = 340 }
+vif = { damping = 1.0, stiffness = 420 }
+
+[animation]
+enabled = true
+duration_ms = 420
+curve = "easeout"
+
+[animation.windows_in]
+curve = "doux"
+style = "popin"
+scale = 0.88
+effect = "reveal"
+
+[animation.windows_out]
+curve = "vif"
+style = "popin"
+scale = 0.92
+effect = "reveal"
+
+[animation.windows_minimize]
+curve = "pose"
+scale = 0.6
+
+[animation.windows_move]
+curve = "doux"
+effect = "squash"
+
+[animation.windows_resize]
+curve = "pose"
+
+[animation.windows_opacity]
+curve = "pose"
+
+[animation.border]
+curve = "pose"
+
+[animation.workspaces]
+style = "slide"
+curve = "doux"
+
+[animation.overview]
+curve = "doux"
+workspace_curve = "pose"
+
+[animation.scratchpad]
+curve = "doux"
+dim = 0.55
+blur = true
+
+[animation.dialogs]
+dim = 0.25
+
+[animation.dim_unfocused]
+dim = 0.075
+
+# Éteint : Noctalia anime déjà ses surfaces, sinon glitches.
+[animation.layers]
+enabled = false
+curve = "doux"
+
+# La fenêtre glissée se déforme comme une feuille élastique.
+[animation.windows_drag]
+physics = true
+stiffness = 42.0
+damping = 7.5
+coupling = 110.0
+pointer_response = 1.6
+max_displacement_px = 160.0
+settle_after_pause_s = 0.25
+
+# --- Raccourcis ----------------------------------------------------------------------
+
+[keybinds]
+# Applications et panneaux Noctalia.
+"Mod+Return" = { action = "spawn alacritty", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+S" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Shift+Question" = "spawn noctalia msg settings-toggle"
+"Mod+V" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
+"Mod+Escape" = "session-quit"
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+F12" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Ctrl+R" = { action = "config-reload", repeat = false }
+
+# Média, luminosité, bouton power vers le menu session Noctalia.
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+"XF86PowerOff" = { action = "spawn noctalia msg panel-toggle session", allow_when_locked = true }
+
+# Scratchpads.
+"Mod+Space" = "scratchpad-toggle terminal"
+"Mod+Shift+Space" = { action = "window-toggle-scratchpad terminal", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad terminal", repeat = false }
+"Mod+Tab" = "scratchpad-focus-next terminal"
+"Mod+Alt+Space" = "scratchpad-window-show-next terminal"
+"Mod+Alt+Shift+Space" = "scratchpad-window-show-previous terminal"
+"Mod+Shift+E" = "scratchpad-toggle fichiers"
+"Mod+Ctrl+E" = { action = "window-toggle-scratchpad fichiers", repeat = false }
+"Mod+Shift+B" = "scratchpad-toggle monitor"
+
+# Focus.
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+F1" = "window-focus-previous"
+"Mod+Alt+Tab" = "window-focus-last"
+"Mod+Ctrl+Left" = "workspace-previous"
+"Mod+Ctrl+Right" = "workspace-next"
+"Mod+Ctrl+Tab" = "workspace-focus-last"
+
+# Déplacement et taille.
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+"Mod+Alt+H" = "window-swap-left"
+"Mod+Alt+J" = "window-swap-down"
+"Mod+Alt+K" = "window-swap-up"
+"Mod+Alt+L" = "window-swap-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Alt+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Ctrl+Alt+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Comma" = "window-consume-or-expel-left"
+"Mod+Semicolon" = "window-consume-or-expel-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Semicolon" = "window-consume-from-right"
+"Mod+Alt+T" = "layout-toggle-split"
+"Mod+C" = "column-center"
+"Mod+Shift+C" = "window-center"
+
+# États de fenêtre.
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+D" = { action = "workspace-toggle-show-desktop", repeat = false }
+"Mod+Shift+D" = { action = "window-minimize", repeat = false }
+"Mod+Ctrl+D" = { action = "window-restore-minimized", repeat = false }
+
+# Onglets.
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+Alt+Down" = "column-move-tab-next"
+"Mod+Alt+Up" = "column-move-tab-previous"
+"Mod+Shift+W" = { action = "column-toggle-tab-bar", repeat = false }
+
+# Dispositions et vue d'ensemble.
+"Mod+Ctrl+L" = "workspace-set-layout toggle dwindle stacking scrolling master"
+"Mod+Shift+L" = { action = "submap dispositions", repeat = false }
+"submap[dispositions],D" = { action = "workspace-set-layout dwindle", submap = "reset" }
+"submap[dispositions],S" = { action = "workspace-set-layout stacking", submap = "reset" }
+"submap[dispositions],C" = { action = "workspace-set-layout scrolling", submap = "reset" }
+"submap[dispositions],M" = { action = "workspace-set-layout master", submap = "reset" }
+"submap[dispositions],Escape" = "submap reset"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+Alt+O" = { action = "overview-open", release = "overview-close", repeat = false }
+"Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 120 }
+"Mod+WheelDown" = { action = "window-focus-right", cooldown_ms = 120 }
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+Ctrl+agrave" = "zoom-reset"
+
+# Effets à la volée.
+"Mod+Alt+P" = { action = "effect-border-toggle", repeat = false }
+"Mod+Alt+C" = { action = "effect-cursor-toggle", repeat = false }
+"Mod+Alt+V" = { action = "effect-screen-toggle", repeat = false }
+"Mod+Alt+B" = { action = "effect-border-cycle bordures", repeat = false }
+"Mod+Alt+Shift+C" = { action = "effect-cursor-cycle curseurs", repeat = false }
+"Mod+Alt+S" = { action = "effect-window-toggle", repeat = false }
+
+# Sous-menu effets : Mod+Alt+E, puis une lettre.
+"Mod+Alt+E" = { action = "submap effets", repeat = false }
+"submap[effets],P" = { action = "effect-border-set pulse", submap = "reset" }
+"submap[effets],A" = { action = "effect-border-set audio", submap = "reset" }
+"submap[effets],T" = { action = "effect-cursor-set trail", submap = "reset" }
+"submap[effets],L" = { action = "effect-cursor-set trail-path", submap = "reset" }
+"submap[effets],G" = { action = "effect-cursor-set glow", submap = "reset" }
+"submap[effets],S" = { action = "effect-window-set scanlines", submap = "reset" }
+"submap[effets],O" = { action = "effect-window-set off", submap = "reset" }
+"submap[effets],Escape" = "submap reset"
+
+# Sous-menu applis flottantes : Mod+A, puis une lettre.
+"Mod+A" = { action = "submap applis", repeat = false }
+"submap[applis],T" = { action = "spawn-floating alacritty", submap = "reset" }
+"submap[applis],E" = { action = "spawn-floating luciole", submap = "reset" }
+"submap[applis],B" = { action = "spawn-floating firefox", submap = "reset" }
+"submap[applis],Escape" = "submap reset"
+
+# Espaces, AZERTY : sans Maj, la rangée chiffres donne &, é, ", ', (, -, è, _, ç, à.
+"Mod+ampersand" = "workspace-switch --index 1"
+"Mod+eacute" = "workspace-switch --index 2"
+"Mod+quotedbl" = "workspace-switch --index 3"
+"Mod+apostrophe" = "workspace-switch --index 4"
+"Mod+parenleft" = "workspace-switch --index 5"
+"Mod+minus" = "workspace-switch --index 6"
+"Mod+egrave" = "workspace-switch --index 7"
+"Mod+underscore" = "workspace-switch --index 8"
+"Mod+ccedilla" = "workspace-switch --index 9"
+"Mod+agrave" = "workspace-switch --index 10"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Shift+0" = "window-move-to-workspace --index 10"
+"Mod+Alt+ampersand" = "window-move-to-workspace-silent --index 1"
+"Mod+Alt+eacute" = "window-move-to-workspace-silent --index 2"
+"Mod+Alt+quotedbl" = "window-move-to-workspace-silent --index 3"
+"Mod+Alt+apostrophe" = "window-move-to-workspace-silent --index 4"
+"Mod+Alt+parenleft" = "window-move-to-workspace-silent --index 5"
+"Mod+Alt+minus" = "window-move-to-workspace-silent --index 6"
+"Mod+Alt+egrave" = "window-move-to-workspace-silent --index 7"
+"Mod+Alt+underscore" = "window-move-to-workspace-silent --index 8"
+"Mod+Alt+ccedilla" = "window-move-to-workspace-silent --index 9"
+"Mod+Alt+agrave" = "window-move-to-workspace-silent --index 10"
+
+# --- Coins chauds --------------------------------------------------------------------
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 350
+action = "overview-open"
+
+[hot_corners.top_right]
+enabled = true
+delay_ms = 350
+action = "overview-open spread"
+
+[hot_corners.bottom_left]
+enabled = true
+delay_ms = 600
+action = "workspace-toggle-show-desktop"
+
+[hot_corners.bottom_right]
+enabled = true
+delay_ms = 600
+action = "spawn noctalia msg panel-toggle launcher"
