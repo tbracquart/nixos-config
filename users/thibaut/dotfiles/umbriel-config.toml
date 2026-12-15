@@ -251,6 +251,8 @@ delay_ms = 80
 max_speed = 1600.0
 
 [input.keyboard]
+# Pas de compose:ralt : AltGr doit rester disponible pour les
+# caractères spéciaux du clavier AZERTY français.
 layout = "fr"
 repeat_rate = 35
 repeat_delay = 300
