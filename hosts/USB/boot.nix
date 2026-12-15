@@ -7,6 +7,12 @@
         enable = true;
         maxGenerations = 20;
 
+        # Sans souris, Limine affiche les entrées immédiatement
+        # au lieu d'attendre environ deux secondes sur le ZenBook.
+        extraConfig = ''
+          mouse: no
+        '';
+
         # Démarrage UEFI et BIOS Legacy.
         efiSupport = true;
         efiInstallAsRemovable = true;
