@@ -29,6 +29,7 @@
   my.compatibility.nix-ld.enable = true;
   my.desktop.hyprland.enable = true;
   my.desktop.umbriel.enable = true;
+  my.networking.iwlwifi.stabilize.enable = true;
 
   # Autologin Umbriel uniquement sur l'USB : LUKS demande déjà la
   # passphrase au démarrage. greetd lance donc directement la session

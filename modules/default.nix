@@ -7,6 +7,7 @@
     ./flatpak
     ./graphics
     ./location
+    ./networking
     ./power
     ./virtualisation
   ];
