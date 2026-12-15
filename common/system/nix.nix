@@ -55,7 +55,14 @@ in
 
   sops = {
     defaultSopsFile = ../../secrets/secrets.yaml;
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    age = {
+      # Clé age post-quantique propre à chaque machine.
+      keyFile = "/var/lib/sops-nix/age-key.txt";
+      generateKey = false;
+      sshKeyPaths = [ ];
+    };
+
+    gnupg.sshKeyPaths = [ ];
 
     secrets."github-netrc" = {
       path = "/run/secrets/github-netrc";
