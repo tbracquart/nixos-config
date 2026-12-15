@@ -1,4 +1,4 @@
-{ inputs, myConfig, pkgs, ... }:
+{ config, inputs, myConfig, pkgs, ... }:
 
 {
   imports = [
@@ -29,6 +29,16 @@
   my.compatibility.nix-ld.enable = true;
   my.desktop.hyprland.enable = true;
   my.desktop.umbriel.enable = true;
+
+  # Autologin Umbriel uniquement sur l'USB : LUKS demande déjà la
+  # passphrase au démarrage. greetd lance donc directement la session
+  # Umbriel au premier boot ; après une déconnexion, le greeter Noctalia
+  # réapparaît normalement.
+  services.greetd.settings.initial_session = {
+    command = "${config.programs.umbriel.package}/bin/start-umbriel";
+    user = myConfig.username;
+  };
+
   my.virtualisation.libvirt.enable = true;
   my.virtualisation.libvirt.user = myConfig.username;
 
