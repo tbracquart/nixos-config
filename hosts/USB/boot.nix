@@ -37,6 +37,19 @@
     # Dernier noyau Linux officiel, comme sur le ZenBook.
     kernelPackages = pkgs.linuxPackages_latest;
 
+    # Démarrage silencieux : garder l’animation Plymouth à l’écran
+    # et éviter les logs avant/après, sauf erreurs importantes.
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "splash"
+      "loglevel=3"
+      "systemd.show_status=auto"
+      "rd.systemd.show_status=auto"
+      "rd.udev.log_level=3"
+      "udev.log_priority=3"
+    ];
+
     plymouth = {
       enable = true;
       theme = "bgrt";

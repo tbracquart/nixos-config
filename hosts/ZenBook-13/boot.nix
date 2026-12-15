@@ -22,9 +22,19 @@
     };
 
     kernelPackages = pkgs.linuxPackages_latest;
+    # Démarrage silencieux : garder l’animation Plymouth à l’écran
+    # et éviter les logs avant/après, sauf erreurs importantes.
+    consoleLogLevel = 3;
     kernelParams = [
       "i915.force_probe=!9a49"
       "xe.force_probe=9a49"
+      "quiet"
+      "splash"
+      "loglevel=3"
+      "systemd.show_status=auto"
+      "rd.systemd.show_status=auto"
+      "rd.udev.log_level=3"
+      "udev.log_priority=3"
     ];
 
     resumeDevice = "/dev/mapper/luks-a0f369c9-319a-4e22-ac5f-7b5a191b22e8";
