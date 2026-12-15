@@ -40,6 +40,7 @@
     ./options.nix
     ./packages.nix
     ./git.nix
+    ./ssh.nix
     ./fish.nix
     ./firefox.nix
   ];
