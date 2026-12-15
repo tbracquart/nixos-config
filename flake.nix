@@ -89,5 +89,10 @@
         specialArgs = { inherit inputs myConfig; };
         modules = [ ./hosts/V145-15AST/configuration.nix ];
       };
+      
+      nixosConfigurations.USB = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs myConfig; };
+          modules = [ ./hosts/USB/configuration.nix ];
+      };
     };
 }

@@ -7,9 +7,23 @@
     enable = true;
     languagePacks = [ "fr" ];
 
-    policies.Preferences."browser.taskbarTabs.enabled" = {
-      Value = true;
-      Status = "locked";
+    policies.Preferences = {
+      "browser.taskbarTabs.enabled" = {
+        Value = true;
+        Status = "locked";
+      };
+
+      # Interface Firefox en français dès la création du profil.
+      "intl.locale.requested" = {
+        Value = "fr";
+        Status = "default";
+      };
+
+      # Langues préférées annoncées aux sites web.
+      "intl.accept_languages" = {
+        Value = "fr-FR, fr, en-US, en";
+        Status = "default";
+      };
     };
   };
 
