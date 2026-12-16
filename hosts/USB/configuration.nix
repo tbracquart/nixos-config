@@ -26,6 +26,7 @@
     };
   };
 
+  my.boot.limine.enable = true;
   my.compatibility.nix-ld.enable = true;
   my.desktop.hyprland.enable = true;
   my.desktop.umbriel.enable = true;
