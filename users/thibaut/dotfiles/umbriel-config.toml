@@ -505,7 +505,7 @@ settle_after_pause_s = 0.25
 "Mod+V" = "spawn noctalia msg panel-toggle clipboard"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Q" = { action = "window-kill", repeat = false }
-"Mod+Escape" = "session-quit"
+"Mod+Escape" = "spawn noctalia msg panel-toggle session"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+F12" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+Ctrl+R" = { action = "config-reload", repeat = false }
@@ -541,9 +541,12 @@ settle_after_pause_s = 0.25
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
-"Mod+Shift+F1" = "window-focus-previous"
+"Mod+F1" = "spawn noctalia msg window-switcher hold"
+"Mod+Shift+F1" = "spawn noctalia msg window-switcher hold reverse"
 "Mod+Alt+Tab" = "window-focus-last"
+# Sélecteur de fenêtres Noctalia : aperçu visuel, Alt maintenu.
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 "Mod+Ctrl+Left" = "workspace-previous"
 "Mod+Ctrl+Right" = "workspace-next"
 "Mod+Ctrl+Tab" = "workspace-focus-last"
