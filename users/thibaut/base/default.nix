@@ -39,6 +39,8 @@
   imports = [
     ./options.nix
     ./packages.nix
+    ./editors.nix
+    ./mime.nix
     ./git.nix
     ./ssh.nix
     ./fish.nix
