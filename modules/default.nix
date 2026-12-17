@@ -2,6 +2,7 @@
   imports = [
     ./authentication
     ./bluetooth
+    ./boot
     ./compatibility
     ./desktop
     ./flatpak
