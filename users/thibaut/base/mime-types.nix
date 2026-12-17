@@ -18,4 +18,19 @@
     "application/toml"
     "application/yaml"
   ];
+
+  image = [
+    "image/png"
+    "image/jpeg"
+    "image/gif"
+    "image/webp"
+    "image/jxl"
+    "image/x-icon"
+    "image/svg+xml"
+    "image/bmp"
+    "image/tiff"
+    "image/avif"
+    "image/heif"
+    "image/heic"
+  ];
 }
