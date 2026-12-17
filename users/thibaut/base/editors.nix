@@ -1,0 +1,44 @@
+{ pkgs, ... }:
+
+let
+  mimeTypes = import ./mime-types.nix;
+
+  freshEditorIcon = pkgs.runCommand "fresh-editor-icon" { } ''
+    install -Dm644 ${pkgs.fresh-editor.src}/docs/icons/linux/hicolor/256x256/apps/fresh.png \
+      "$out/share/icons/hicolor/256x256/apps/fresh.png"
+  '';
+in
+{
+  programs.helix = {
+    enable = true;
+    defaultEditor = true;
+  };
+
+  # Remplace l'entrée Helix fournie par le paquet sans modifier celui-ci.
+  xdg.desktopEntries."Helix" = {
+    name = "Helix";
+    genericName = "Éditeur de texte";
+    comment = "Ouvrir des fichiers avec Helix dans Alacritty";
+    exec = "${pkgs.alacritty}/bin/alacritty --class Helix -e ${pkgs.helix}/bin/hx %F";
+    icon = "helix";
+    terminal = false;
+    type = "Application";
+    settings.StartupWMClass = "Helix";
+    categories = [ "Development" "TextEditor" "Utility" ];
+    mimeType = mimeTypes.editor;
+  };
+
+  # Fresh utilise uniquement son icône officielle, extraite des sources du paquet.
+  xdg.desktopEntries."fresh-editor" = {
+    name = "Fresh Editor";
+    genericName = "Éditeur de texte";
+    comment = "Ouvrir des fichiers avec Fresh dans Alacritty";
+    exec = "${pkgs.alacritty}/bin/alacritty --class Fresh -e ${pkgs.fresh-editor}/bin/fresh %F";
+    icon = "${freshEditorIcon}/share/icons/hicolor/256x256/apps/fresh.png";
+    terminal = false;
+    type = "Application";
+    settings.StartupWMClass = "Fresh";
+    categories = [ "Development" "TextEditor" "Utility" ];
+    mimeType = mimeTypes.editor;
+  };
+}
