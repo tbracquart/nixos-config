@@ -521,6 +521,11 @@ settle_after_pause_s = 0.25
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 "XF86PowerOff" = { action = "spawn noctalia msg panel-toggle session", allow_when_locked = true }
 
+# Capture d'écran et verrouillage Noctalia.
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Ctrl+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
+
 # Scratchpads.
 "Mod+Space" = "scratchpad-toggle terminal"
 "Mod+Shift+Space" = { action = "window-toggle-scratchpad terminal", repeat = false }
