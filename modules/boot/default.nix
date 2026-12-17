@@ -9,25 +9,30 @@ in
 
   config = lib.mkIf cfg.enable {
     boot = {
-      loader.limine = {
-        enable = true;
-        maxGenerations = 20;
+      loader = {
+        # Une seconde pour choisir une génération, sur les deux machines.
+        timeout = 1;
 
-        # Sans souris, Limine affiche les entrées immédiatement
-        # au lieu d'attendre environ deux secondes.
-        extraConfig = ''
-          mouse: no
-        '';
+        limine = {
+          enable = true;
+          maxGenerations = 20;
 
-        style = {
-          wallpapers = [
-            (pkgs.fetchurl {
-              name = "nix-wallpaper.png";
-              url = "https://wallpaperaccess.com/full/23970580.jpg";
-              hash = "sha256-5DcL/eP6BYg8NIhVDxrgRiyt4EYd5dg6bBShzpYqUWE=";
-            })
-          ];
-          wallpaperStyle = "stretched";
+          # Sans souris, Limine affiche les entrées immédiatement
+          # au lieu d'attendre environ deux secondes.
+          extraConfig = ''
+            mouse: no
+          '';
+
+          style = {
+            wallpapers = [
+              (pkgs.fetchurl {
+                name = "nix-wallpaper.png";
+                url = "https://wallpaperaccess.com/full/23970580.jpg";
+                hash = "sha256-5DcL/eP6BYg8NIhVDxrgRiyt4EYd5dg6bBShzpYqUWE=";
+              })
+            ];
+            wallpaperStyle = "stretched";
+          };
         };
       };
 

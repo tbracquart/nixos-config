@@ -13,7 +13,5 @@
 
     # Ne jamais modifier la mémoire UEFI de l'ordinateur hôte.
     efi.canTouchEfiVariables = false;
-
-    timeout = 3;
   };
 }

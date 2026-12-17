@@ -1,9 +1,6 @@
 {
   boot = {
-    loader = {
-      efi.canTouchEfiVariables = true;
-      timeout = 1;
-    };
+    loader.efi.canTouchEfiVariables = true;
 
     # Paramètres propres au GPU Intel du ZenBook ; ils s'ajoutent
     # aux paramètres silencieux du module commun.
