@@ -153,7 +153,7 @@ border_width = 2
 outer_border_width = 1
 corner_radius = 16
 drag_opacity = 0.82
-opaque_fullscreen = false
+opaque_fullscreen = true
 
 # Flou complet, pas le cache optimisé : le fond d'écran est dessiné par
 # Noctalia. Demandes des applications ignorées, certaines coupent le flou.
