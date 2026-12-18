@@ -32,5 +32,20 @@ in
     # Howdy's PAM module needs /dev/uinput for the global "input" workaround.
     # NixOS also creates the udev rule and the dedicated group for the device.
     hardware.uinput.enable = true;
+
+    # polkit 127 runs its PAM helper socket-activated and sandboxed with
+    # PrivateDevices=yes and DevicePolicy=strict. Howdy needs access to the
+    # camera and /dev/uinput from that helper. Ce contournement vit ici,
+    # dans le module Howdy, pour ne s'appliquer qu'aux hôtes qui activent
+    # Howdy (ZenBook et V145), pas à l'USB.
+    systemd.services."polkit-agent-helper@".serviceConfig = {
+      PrivateDevices = false;
+      DeviceAllow = [
+        "char-rtc r"
+        "/dev/null rw"
+        "/dev/video2 rw"
+        "/dev/uinput rw"
+      ];
+    };
   };
 }
