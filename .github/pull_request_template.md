@@ -27,7 +27,7 @@ Résout # <!-- Indiquez le numéro de l'issue si existante, sinon laissez vide -
 
 *Cochez les zones touchées par vos modifications :*
 
-- **Hôtes :** [ ] `ZenBook-13` | [ ] `V145-15AST` | [ ] `installer` (ISO)
+- **Hôtes :** [ ] `ZenBook-13` | [ ] `V145-15AST` | [ ] `USB` | [ ] `installer` (ISO)
 - **Configuration Nix :** [ ] `common/` | [ ] `modules/` (`my.*`) | [ ] `profiles/` | [ ] `flake.nix`
 - **Utilisateurs & Environnement :** [ ] Configuration `thibaut` | [ ] Configuration `quentin`
 - **Composants Graphiques & Commandes :** [ ] Shell graphique `Noctalia` | [ ] Compositeur `Hyprland` | [ ] Interpréteur de commandes `Fish`

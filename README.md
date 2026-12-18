@@ -34,10 +34,11 @@ Chaque PR destinée à être publiée doit donc porter un label indiquant explic
 
 | Hôte | Configuration |
 |---|---|
-| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, noyau CachyOS BORE, Umbriel + Noctalia, Hyprland aussi disponible à la connexion |
-| **V145-15AST** | Lenovo V145-15AST — NixOS unstable, systemd-boot, Plasma 6 |
+| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, dernier noyau Linux officiel, Umbriel + Noctalia, Hyprland aussi disponible à la connexion |
+| **V145-15AST** | Lenovo V145-15AST — NixOS unstable, systemd-boot, dernier noyau Linux officiel, Plasma 6 |
+| **USB** | Système portable sur SSD USB chiffré LUKS2 — NixOS unstable, Limine en UEFI et BIOS Legacy, Umbriel + Noctalia (autologin après déverrouillage LUKS), Hyprland aussi disponible à la connexion |
 
-Home Manager est intégré aux deux configurations. Thibaut est configuré sur les deux machines et Quentin sur le V145.
+Home Manager est intégré aux trois configurations. Thibaut est configuré sur les trois machines (avec la variante ZenBook sur ZenBook-13 et USB) et Quentin sur le V145.
 
 ## 📁 Structure
 
@@ -48,7 +49,8 @@ Home Manager est intégré aux deux configurations. Thibaut est configuré sur l
 │   └── users/               # Comptes Unix communs aux machines
 ├── hosts/
 │   ├── ZenBook-13/          # Particularités matérielles et système du ZenBook
-│   └── V145-15AST/          # Particularités matérielles et système du V145
+│   ├── V145-15AST/          # Particularités matérielles et système du V145
+│   └── USB/                 # Système portable sur SSD USB
 ├── modules/                 # Fonctionnalités NixOS réutilisables et leurs options my.*
 ├── profiles/                # Profils de machines composant plusieurs fonctionnalités
 │   └── laptop.nix           # Profil commun aux ordinateurs portables
@@ -102,12 +104,12 @@ Les outils d'administration système communs restent dans `common/system` lorsqu
 - **Shell** : Fish
 - **Terminal** : Alacritty
 - **Gestionnaire de fichiers** : Luciole
-- **Éditeur** : Geany
+- **Éditeurs** : Helix (éditeur par défaut) et Fresh Editor
 - **Monitoring** : btop
 - **Informations système** : Fastfetch
 - **Navigateur** : Firefox, installé via Home Manager, en français — avec Proton Pass pour Thibaut
 
-Proton Pass est installé déclarativement pour Thibaut via Home Manager ; les autres extensions, thèmes et profils personnels de Firefox ne sont pas gérés par le dépôt. La connexion au compte Firefox reste une opération personnelle après une réinstallation.
+Proton Pass, le thème Purple starfield - Animated et le dictionnaire français sont installés déclarativement pour Thibaut via Home Manager (le dictionnaire l'est aussi pour Quentin) ; les profils personnels de Firefox ne sont pas gérés par le dépôt. La connexion au compte Firefox reste une opération personnelle après une réinstallation.
 
 ## 🔐 Authentification faciale
 
@@ -150,6 +152,7 @@ Le flake suit `nixos-unstable` pour NixOS et `master` pour Home Manager.
 ```bash
 sudo nixos-rebuild switch --flake ~/nixos-config#ZenBook-13
 sudo nixos-rebuild switch --flake ~/nixos-config#V145-15AST
+sudo nixos-rebuild switch --flake ~/nixos-config#USB
 ```
 
 Les fonctions Fish fournies par Home Manager incluent notamment `rebuild`, `update`, `upgrade`, `push` et `wait-ci`.
