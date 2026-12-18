@@ -1,5 +1,5 @@
 {
-  description = "NixOS + Home Manager Flake pour ZenBook 13 et V145-15AST";
+  description = "NixOS + Home Manager Flake pour ZenBook 13, V145-15AST et USB";
 
   nixConfig = {
     # Nix exige des valeurs littérales dans nixConfig : impossible d'importer

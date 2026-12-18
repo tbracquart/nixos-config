@@ -6,6 +6,10 @@
   - changed-files:
       - any-glob-to-any-file: 'hosts/V145-15AST/**'
 
+"host: usb":
+  - changed-files:
+      - any-glob-to-any-file: 'hosts/USB/**'
+
 "area: desktop":
   - changed-files:
       - any-glob-to-any-file: 'modules/desktop/**'
