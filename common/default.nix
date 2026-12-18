@@ -9,8 +9,8 @@
     ./system/security.nix
     ./system/services.nix
     ./system/shell.nix
-    ./system/home-manager.nix
     ./users/thibaut.nix
+    ./users/home-manager.nix
     ../modules
     ../profiles
     inputs.home-manager.nixosModules.default
