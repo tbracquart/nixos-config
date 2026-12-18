@@ -1,4 +1,4 @@
-{ inputs, myConfig, ... }:
+{ ... }:
 
 {
   imports = [
@@ -13,23 +13,11 @@
 
   my.profile = "laptop";
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs myConfig; };
-
-    users.${myConfig.username} = {
-      imports = [
-        ../../users/thibaut/base
-      ];
-    };
-
-    users.quentin = {
-      imports = [
-        ../../users/quentin/base.nix
-      ];
-    };
-  };
+  # La base Home Manager de Thibaut vient de common/ ; ici, seulement
+  # la configuration de Quentin, propre à cette machine.
+  home-manager.users.quentin.imports = [
+    ../../users/quentin/base.nix
+  ];
 
   my.authentication.howdy.enable = true;
   my.desktop.plasma.enable = true;

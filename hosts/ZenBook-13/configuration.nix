@@ -1,4 +1,4 @@
-{ inputs, myConfig, ... }:
+{ myConfig, ... }:
 
 {
   imports = [
@@ -12,18 +12,11 @@
   networking.hostName = "ZenBook-13";
   system.stateVersion = "26.05";
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs myConfig; };
-
-    users.${myConfig.username} = {
-      imports = [
-        ../../users/thibaut/base
-        ../../users/thibaut/variants/zenbook.nix
-      ];
-    };
-  };
+  # La base Home Manager de Thibaut vient de common/ ; ici, seulement
+  # la variante propre au ZenBook.
+  home-manager.users.${myConfig.username}.imports = [
+    ../../users/thibaut/variants/zenbook.nix
+  ];
 
   my.profile = "laptop";
   my.authentication.howdy.ir.enable = true;

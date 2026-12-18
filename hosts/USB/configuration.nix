@@ -1,4 +1,4 @@
-{ config, inputs, myConfig, pkgs, ... }:
+{ config, myConfig, pkgs, ... }:
 
 {
   imports = [
@@ -11,20 +11,11 @@
 
   system.stateVersion = "26.05";
 
-  # Configuration Home Manager.
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-
-    extraSpecialArgs = { inherit inputs myConfig; };
-
-    users.${myConfig.username} = {
-      imports = [
-        ../../users/thibaut/base
-        ../../users/thibaut/variants/zenbook.nix
-      ];
-    };
-  };
+  # La base Home Manager de Thibaut vient de common/ ; ici, seulement
+  # la variante partagée avec le ZenBook.
+  home-manager.users.${myConfig.username}.imports = [
+    ../../users/thibaut/variants/zenbook.nix
+  ];
 
   my.boot.limine.enable = true;
   my.compatibility.nix-ld.enable = true;
