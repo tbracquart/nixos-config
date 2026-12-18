@@ -1,4 +1,4 @@
-{ inputs, myConfig, ... }:
+{ myConfig, ... }:
 
 {
   imports = [
@@ -13,22 +13,14 @@
 
   my.profile = "laptop";
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    extraSpecialArgs = { inherit inputs myConfig; };
+  home-manager.users = {
+    ${myConfig.username}.imports = [
+      ../../users/thibaut/base
+    ];
 
-    users.${myConfig.username} = {
-      imports = [
-        ../../users/thibaut/base
-      ];
-    };
-
-    users.quentin = {
-      imports = [
-        ../../users/quentin/base.nix
-      ];
-    };
+    quentin.imports = [
+      ../../users/quentin/base.nix
+    ];
   };
 
   my.authentication.howdy.enable = true;
