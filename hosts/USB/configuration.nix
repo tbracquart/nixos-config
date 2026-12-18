@@ -11,9 +11,8 @@
 
   system.stateVersion = "26.05";
 
-  # La base Home Manager de Thibaut vient de common/ ; ici, seulement
-  # la variante partagée avec le ZenBook.
   home-manager.users.${myConfig.username}.imports = [
+    ../../users/thibaut/base
     ../../users/thibaut/variants/zenbook.nix
   ];
 

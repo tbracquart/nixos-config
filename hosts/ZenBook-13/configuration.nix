@@ -12,9 +12,8 @@
   networking.hostName = "ZenBook-13";
   system.stateVersion = "26.05";
 
-  # La base Home Manager de Thibaut vient de common/ ; ici, seulement
-  # la variante propre au ZenBook.
   home-manager.users.${myConfig.username}.imports = [
+    ../../users/thibaut/base
     ../../users/thibaut/variants/zenbook.nix
   ];
 
