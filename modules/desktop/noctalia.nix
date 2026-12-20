@@ -7,9 +7,8 @@ in
   options.my.desktop.noctalia.enable = lib.mkEnableOption
     "le shell Noctalia et son greeter";
 
-  # Module commun à Hyprland et Umbriel : chaque compositeur l'active,
-  # donc chacun fonctionne sans l'autre, et les réglages Noctalia
-  # n'existent qu'à un seul endroit.
+  # Module Noctalia séparé, activé par Umbriel : les réglages du
+  # shell n'existent qu'à un seul endroit.
   config = lib.mkIf cfg.enable {
     services.libinput.enable = true;
 

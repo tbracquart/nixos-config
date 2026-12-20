@@ -13,13 +13,12 @@ in
     # Le module Umbriel installe le compositeur, enregistre sa session
     # auprès du gestionnaire d'affichage, active le support graphique
     # et configure xdg-desktop-portal-umbriel pour le partage d'écran.
-    # Hyprland reste aussi disponible comme session.
     # Les configurations Umbriel et Noctalia restent des fichiers TOML
     # versionnés dans le dépôt et liés par Home Manager.
     programs.umbriel.enable = true;
 
-    # Noctalia vit dans son module commun, activé ici comme dans
-    # Hyprland : Umbriel fonctionne donc aussi sans Hyprland.
+    # Noctalia vit dans son module commun, activé ici : Umbriel est
+    # le seul compositeur, Noctalia ne dépend que de lui.
     my.desktop.noctalia.enable = true;
   };
 }

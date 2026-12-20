@@ -8,7 +8,7 @@
 <!-- Qu'avez-vous modifié concrètement ? -->
 - 
 
-<!-- S'il s'agit d'un changement visuel (Modifications du shell graphique Noctalia, widgets, configuration Hyprland), incluez une capture d'écran ou un GIF ci-dessous -->
+<!-- S'il s'agit d'un changement visuel (Modifications du shell graphique Noctalia, widgets, configuration Umbriel), incluez une capture d'écran ou un GIF ci-dessous -->
 
 ## 🔗 Ticket & Contexte
 
@@ -30,7 +30,7 @@ Résout # <!-- Indiquez le numéro de l'issue si existante, sinon laissez vide -
 - **Hôtes :** [ ] `ZenBook-13` | [ ] `V145-15AST` | [ ] `USB` | [ ] `installer` (ISO)
 - **Configuration Nix :** [ ] `common/` | [ ] `modules/` (`my.*`) | [ ] `profiles/` | [ ] `flake.nix`
 - **Utilisateurs & Environnement :** [ ] Configuration `thibaut` | [ ] Configuration `quentin`
-- **Composants Graphiques & Commandes :** [ ] Shell graphique `Noctalia` | [ ] Compositeur `Hyprland` | [ ] Interpréteur de commandes `Fish`
+- **Composants Graphiques & Commandes :** [ ] Shell graphique `Noctalia` | [ ] Compositeur `Umbriel` | [ ] Interpréteur de commandes `Fish`
 - **Autre :** [ ] CI / Workflows (GitHub Actions)
 
 ## 🧪 Protocole de Test
@@ -48,8 +48,8 @@ Résout # <!-- Indiquez le numéro de l'issue si existante, sinon laissez vide -
 - [ ] **Test de build (simulation dry-run) :** La commande `sudo nixos-rebuild dry-activate --flake ~/nixos-config#<Hôte>` a réussi.
 - [ ] **Déploiement complet :** Appliqué localement avec succès via vos fonctions Fish (`rebuild` ou `update`).
 
-#### 🎨 Option B : Changements utilisateur (Dotfiles, Shell graphique Noctalia, Raccourcis Hyprland...)
-- [ ] **Rendu visuel & Relance :** Le shell graphique `Noctalia` ou le compositeur `Hyprland` a été relancé avec succès.
+#### 🎨 Option B : Changements utilisateur (Dotfiles, Shell graphique Noctalia, Raccourcis Umbriel...)
+- [ ] **Rendu visuel & Relance :** Le shell graphique `Noctalia` ou le compositeur `Umbriel` a été relancé avec succès.
 - [ ] Les modifications s'appliquent correctement à la session utilisateur et le comportement attendu est validé.
 - [ ] Aucun plantage ou blocage constaté lors de l'application directe de la configuration.
 
