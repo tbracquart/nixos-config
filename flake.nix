@@ -61,6 +61,13 @@
   outputs = { nixpkgs, ... }@inputs:
     let
       myConfig = import ./config.nix;
+      # Les trois hôtes partagent les mêmes arguments spéciaux ; seul
+      # le fichier de configuration de chacun change.
+      mkHost = configuration: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs myConfig; };
+        modules = [ configuration ];
+      };
+
       repoSource = nixpkgs.lib.fileset.toSource {
         root = ./.;
         # Cette liste doit rester alignée avec les paths-ignore de
@@ -80,19 +87,10 @@
         modules = [ ./installer/iso.nix ];
       };
 
-      nixosConfigurations.ZenBook-13 = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs myConfig; };
-        modules = [ ./hosts/ZenBook-13/configuration.nix ];
-      };
+      nixosConfigurations.ZenBook-13 = mkHost ./hosts/ZenBook-13/configuration.nix;
 
-      nixosConfigurations.V145-15AST = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs myConfig; };
-        modules = [ ./hosts/V145-15AST/configuration.nix ];
-      };
-      
-      nixosConfigurations.USB = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs myConfig; };
-          modules = [ ./hosts/USB/configuration.nix ];
-      };
+      nixosConfigurations.V145-15AST = mkHost ./hosts/V145-15AST/configuration.nix;
+
+      nixosConfigurations.USB = mkHost ./hosts/USB/configuration.nix;
     };
 }
