@@ -8,18 +8,6 @@ in
 {
   nixpkgs.config.allowUnfree = true;
 
-  # Compatibilité temporaire avec sops-nix qui référence encore ce builder.
-  nixpkgs.overlays = [
-    (final: prev: {
-      buildGo125Module = final.buildGoModule;
-
-      # Contourne le renommage PEGTL incorrect de VTK 9.5.2 dans nixpkgs-unstable.
-      vtk_9_5 = prev.vtk_9_5.overrideAttrs (_: {
-        postPatch = "";
-      });
-    })
-  ];
-
   nix = {
     settings = {
       experimental-features = [ "nix-command" "flakes" ];
