@@ -34,9 +34,9 @@ Chaque PR destinée à être publiée doit donc porter un label indiquant explic
 
 | Hôte | Configuration |
 |---|---|
-| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, dernier noyau Linux officiel, Umbriel + Noctalia, Hyprland aussi disponible à la connexion |
+| **ZenBook-13** | ASUS ZenBook 13 — NixOS unstable, Limine, dernier noyau Linux officiel, Umbriel + Noctalia |
 | **V145-15AST** | Lenovo V145-15AST — NixOS unstable, systemd-boot, dernier noyau Linux officiel, Plasma 6 |
-| **USB** | Système portable sur SSD USB chiffré LUKS2 — NixOS unstable, Limine en UEFI et BIOS Legacy, Umbriel + Noctalia (autologin après déverrouillage LUKS), Hyprland aussi disponible à la connexion |
+| **USB** | Système portable sur SSD USB chiffré LUKS2 — NixOS unstable, Limine en UEFI et BIOS Legacy, Umbriel + Noctalia (autologin après déverrouillage LUKS) |
 
 Home Manager est intégré aux trois configurations. Thibaut est configuré sur les trois machines (avec la variante ZenBook sur ZenBook-13 et USB) et Quentin sur le V145.
 

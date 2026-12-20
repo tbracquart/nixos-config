@@ -377,7 +377,6 @@ wallpaper_scheme = "faithful"
         "gtk3",
         "gtk4",
         "helix",
-        "hyprland",
         "kcolorscheme",
         "luciole",
         "qt",
