@@ -524,6 +524,7 @@ settle_after_pause_s = 0.25
 # Capture d'écran et verrouillage Noctalia.
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Ctrl+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
 
 # Scratchpads.
@@ -542,10 +543,6 @@ settle_after_pause_s = 0.25
 "Mod+Down" = "window-focus-down"
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
 "Mod+F1" = "spawn noctalia msg window-switcher hold"
 "Mod+Shift+F1" = "spawn noctalia msg window-switcher hold reverse"
 "Mod+Alt+Tab" = "window-focus-last"
