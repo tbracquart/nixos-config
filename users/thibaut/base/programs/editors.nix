@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 let
-  mimeTypes = import ./mime-types.nix;
+  mimeTypes = import ../desktop/mime-types.nix;
 
   freshEditorIcon = pkgs.runCommand "fresh-editor-icon" { } ''
     install -Dm644 ${pkgs.fresh-editor.src}/docs/icons/linux/hicolor/256x256/apps/fresh.png \
