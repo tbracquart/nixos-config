@@ -4,7 +4,7 @@
   programs = {
     bat.enable = true;
     htop.enable = true;
-    kdeconnect.enable = true;
+    kdeconnect.openFirewall = true;
   };
 
   environment.systemPackages = with pkgs; [
