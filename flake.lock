@@ -7,16 +7,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797152972,
-        "narHash": "sha256-ZKdE/lmlAwCXyyJg9nQ6DkejMqa/eb4KoYYCq/B7zeE=",
+        "lastModified": 1797942889,
+        "narHash": "sha256-zxkdShe/I+6IL+NWOVMtT9hyn01uFHCb4LldZIHRKiI=",
         "owner": "asus-linux-drivers",
         "repo": "asus-numberpad-driver",
-        "rev": "f7be30f52e17447edcff379839a53031b8a0010f",
+        "rev": "aa9157447a5f6ee9b355db946a82795b382f5296",
         "type": "github"
       },
       "original": {
         "owner": "asus-linux-drivers",
-        "ref": "v7.3.1",
+        "ref": "v7.4.0",
         "repo": "asus-numberpad-driver",
         "type": "github"
       }
