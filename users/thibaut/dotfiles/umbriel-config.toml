@@ -25,10 +25,8 @@ files = [
 [general]
 show_cheatsheet = false
 focus_on_activate = true
-attach_modal_dialogs = true
 
 [environment]
-XCURSOR_SIZE = "24"
 QT_QPA_PLATFORM = "wayland"
 MOZ_ENABLE_WAYLAND = "1"
 NIXOS_OZONE_WL = "1"
@@ -39,70 +37,57 @@ SDL_VIDEODRIVER = "wayland"
 # Liste fixe sur l'écran du ZenBook : exactement dix espaces, pas de onzième.
 # f1 à f5 en flottant (stacking), d1 à d5 en dwindle.
 
-[workspaces]
-empty_above = false
-
 [output.eDP-1]
 workspace_axis = "horizontal"
 workspaces = ["f1", "f2", "f3", "f4", "f5", "d1", "d2", "d3", "d4", "d5"]
 
 [[workspace]]
 name = "f1"
-order = 1
 layout.mode = "stacking"
 layout.gap = 12
 
 [[workspace]]
 name = "f2"
-order = 2
 layout.mode = "stacking"
 layout.gap = 12
 
 [[workspace]]
 name = "f3"
-order = 3
 layout.mode = "stacking"
 layout.gap = 12
 
 [[workspace]]
 name = "f4"
-order = 4
 layout.mode = "stacking"
 layout.gap = 12
 
 [[workspace]]
 name = "f5"
-order = 5
 layout.mode = "stacking"
 layout.gap = 12
 
 [[workspace]]
 name = "d1"
-order = 6
 layout.mode = "dwindle"
 layout.gap = 10
 
 [[workspace]]
 name = "d2"
-order = 7
 layout.mode = "dwindle"
 layout.gap = 10
 
 [[workspace]]
 name = "d3"
-order = 8
 layout.mode = "dwindle"
 layout.gap = 10
 
 [[workspace]]
 name = "d4"
-order = 9
 layout.mode = "dwindle"
 layout.gap = 10
 
 [[workspace]]
 name = "d5"
-order = 10
 layout.mode = "dwindle"
 layout.gap = 10
 
@@ -113,52 +98,37 @@ mode = "dwindle"
 gap = 10
 extent_presets = [0.333, 0.5, 0.667, 0.85]
 new_exits_fullscreen = ["floating", "pinned"]
-client_maximize = "column"
 
 [layout.dwindle]
 preserve_split = true
 new_toward_cursor = true
-
-[layout.stacking]
-drop_zones = true
 
 [layout.stacking.drop_zone_actions]
 top = "maximize"
 
 [layout.scrolling]
 default_extent_fraction = 0.55
-center_underfull_strip = true
 center_focused = "on_overflow"
 center_on_overview_select = true
 scroll_step = 80
 
 [layout.master]
 position = "center"
-default_width_fraction = 0.55
-new_on_top = true
-new_becomes_master = false
 
 [layout.tabs]
-default_display = "normal"
 new_tab_position = "after_active"
-wrap_focus = true
-scroll_switches_tabs = true
 middle_click_closes = true
 
 # --- Apparence -----------------------------------------------------------------
 
 [appearance]
-prefer_no_csd = true
-border_width = 2
 outer_border_width = 1
 corner_radius = 16
 drag_opacity = 0.82
-opaque_fullscreen = true
 
 # Flou complet, pas le cache optimisé : le fond d'écran est dessiné par
 # Noctalia. Demandes des applications ignorées, certaines coupent le flou.
 [appearance.blur]
-enabled = true
 client_requests = false
 optimized = false
 passes = 3
@@ -169,32 +139,21 @@ contrast = 0.95
 saturation = 1.15
 
 [appearance.shadow]
-enabled = true
 softness = 18
 offset_x = 0
 offset_y = 6
 
 # Barres de titre éteintes en général, allumées en stacking par une règle.
 [appearance.title_bar]
-mode = "off"
 height = 30
 title_align = "center"
-button_position = "right"
-buttons = ["minimize", "maximize", "close"]
 button_gap = 6
 button_corner_radius = 100
-button_glyph = "hover"
-button_background = true
 
 [appearance.tab_bar]
-style = "titles"
-position = "top"
 height = 28
 padding = 10
 tab_gap = 4
-title_format = "{title}"
-title_align = "center"
-visible = true
 hide_when_single = true
 overflow = "shrink"
 
@@ -204,14 +163,10 @@ overflow = "shrink"
 border = "pulse"
 cursor = "trail"
 screen = "vignette"
-max_fps = 0
-in_capture = false
-border_unfocused = false
 
 [effects.pool.bordures]
 kind = "border"
 choose = ["pulse", "audio"]
-selection = "unused_first"
 
 [effects.pool.curseurs]
 kind = "cursor"
@@ -224,28 +179,16 @@ selection = "round_robin"
 zoom = 0.55
 scroll_factor_horizontal = 1.2
 scroll_factor_vertical = 1.2
-background_blur = true
-workspace_wallpaper = true
-shortcuts = true
-titles = true
-close_buttons = true
-shortcut_keys = "1234567890"
-
-[overview.spread]
-all_workspaces = true
-all_outputs = true
 
 # --- Entrées -------------------------------------------------------------------
 
 [input]
-client_window_drag = true
 window_drag_toggle = "floating"
 mod_right_double_click = "maximize"
 tiled_edge_resize = true
 middle_click_paste = false
 
 [input.drag_edge_scroll]
-enabled = true
 trigger_zone = 36
 delay_ms = 80
 max_speed = 1600.0
@@ -257,11 +200,9 @@ layout = "fr"
 repeat_rate = 35
 repeat_delay = 300
 numlock_toggle = true
-track_layout = "global"
 
 # Clic droit dans le coin inférieur droit, plus le tap à deux doigts.
 [input.touchpad]
-tap = true
 tap_and_drag = true
 drag_lock = "timeout"
 natural_scroll = true
@@ -272,37 +213,22 @@ scroll_method = "two_finger"
 click_method = "button_areas"
 tap_button_map = "left_right_middle"
 
-[input.touchpad.gestures.three_finger]
-up = "workspaces"
-down = "workspaces"
-left = "workspaces"
-right = "workspaces"
-
 [input.touchpad.gestures.four_finger]
-up = "overview"
-down = "overview_spread"
 left = "overview"
 right = "overview_spread"
 
 [input.mouse]
 natural_scroll = false
 accel_profile = "adaptive"
-sensitivity = 0.0
 
 [input.cursor]
-size = 24
-hardware_cursor = true
-follows_focus = false
-warp_on_open = false
 hide_when_typing = true
 hide_timeout_ms = 8000
-hide_on_touch = true
 
 # Le focus suit la souris sans faire passer les fenêtres devant.
 [input.focus]
 follows_mouse = "sloppy"
 hover_raises = false
-refocus_raises = true
 
 # --- Scratchpads -----------------------------------------------------------------
 # Terminal et fichiers modaux, moniteur collant sans fond sombre.
@@ -392,7 +318,6 @@ default_floating_size_px = { width = 940, height = 640 }
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
-default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
 border_effect = "off"
 default_focused = false
@@ -425,19 +350,15 @@ pose = { damping = 1.0, stiffness = 340 }
 vif = { damping = 1.0, stiffness = 420 }
 
 [animation]
-enabled = true
 duration_ms = 420
-curve = "easeout"
 
 [animation.windows_in]
 curve = "doux"
-style = "popin"
 scale = 0.88
 effect = "reveal"
 
 [animation.windows_out]
 curve = "vif"
-style = "popin"
 scale = 0.92
 effect = "reveal"
 
@@ -459,7 +380,6 @@ curve = "pose"
 curve = "pose"
 
 [animation.workspaces]
-style = "slide"
 curve = "doux"
 
 [animation.overview]
@@ -479,7 +399,6 @@ dim = 0.075
 
 # Éteint : Noctalia anime déjà ses surfaces, sinon glitches.
 [animation.layers]
-enabled = false
 curve = "doux"
 
 # La fenêtre glissée se déforme comme une feuille élastique.
@@ -490,7 +409,6 @@ damping = 7.5
 coupling = 110.0
 pointer_response = 1.6
 max_displacement_px = 160.0
-settle_after_pause_s = 0.25
 
 # --- Raccourcis ----------------------------------------------------------------------
 
