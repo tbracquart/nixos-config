@@ -21,8 +21,6 @@
 
   hardware.asus-numberpad-driver = {
     enable = true;
-    layout = "up5401ea";
-    wayland = true;
     runtimeDir = "%t/";
     dbusSessionBusAddress = "unix:path=%t/bus";
     ignoreWaylandDisplayEnv = true;
