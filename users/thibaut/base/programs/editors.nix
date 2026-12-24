@@ -14,8 +14,6 @@ let
   mkEditorEntry = { name, comment, exec, icon, wmClass }: {
     inherit name comment exec icon;
     genericName = "Éditeur de texte";
-    terminal = false;
-    type = "Application";
     settings.StartupWMClass = wmClass;
     categories = [ "Development" "TextEditor" "Utility" ];
     mimeType = mimeTypes.editor;
