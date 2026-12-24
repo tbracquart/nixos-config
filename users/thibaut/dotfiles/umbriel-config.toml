@@ -199,7 +199,7 @@ max_speed = 1600.0
 layout = "fr"
 repeat_rate = 35
 repeat_delay = 300
-numlock_toggle = true
+numlock_toggle = false
 
 # Clic droit dans le coin inférieur droit, plus le tap à deux doigts.
 [input.touchpad]
