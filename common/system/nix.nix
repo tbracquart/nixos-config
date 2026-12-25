@@ -26,8 +26,7 @@ in
         ++ caches.publicSubstituters;
 
       trusted-public-keys =
-        [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ]
-        ++ caches.personalTrustedPublicKeys
+        caches.personalTrustedPublicKeys
         ++ caches.publicTrustedPublicKeys;
 
       netrc-file = "/run/secrets/github-netrc";
@@ -46,21 +45,14 @@ in
     age = {
       # Clé age post-quantique propre à chaque machine.
       keyFile = "/var/lib/sops-nix/age-key.txt";
-      generateKey = false;
       sshKeyPaths = [ ];
     };
 
     gnupg.sshKeyPaths = [ ];
 
-    secrets."github-netrc" = {
-      path = "/run/secrets/github-netrc";
-      mode = "0400";
-    };
+    secrets."github-netrc" = { };
 
-    secrets."cachix-auth-token" = lib.mkIf myConfig.cachix.enable {
-      path = "/run/secrets/cachix-auth-token";
-      mode = "0400";
-    };
+    secrets."cachix-auth-token" = lib.mkIf myConfig.cachix.enable { };
   };
 
   system.activationScripts.cachixAuthtoken = lib.mkIf myConfig.cachix.enable {

@@ -21,12 +21,6 @@
       SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="a51a", TAG+="uaccess"
     '';
 
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      pulse.enable = true;
-    };
-
     printing = {
       enable = true;
       drivers = [ pkgs.hplip ];

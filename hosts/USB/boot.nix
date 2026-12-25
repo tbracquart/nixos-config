@@ -2,8 +2,6 @@
   boot.loader = {
     limine = {
       # Démarrage UEFI et BIOS Legacy.
-      efiSupport = true;
-      efiInstallAsRemovable = true;
 
       biosSupport = true;
       biosDevice =
