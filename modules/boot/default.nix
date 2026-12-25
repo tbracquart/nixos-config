@@ -31,7 +31,6 @@ in
                 hash = "sha256-5DcL/eP6BYg8NIhVDxrgRiyt4EYd5dg6bBShzpYqUWE=";
               })
             ];
-            wallpaperStyle = "stretched";
           };
         };
       };
@@ -45,7 +44,6 @@ in
       kernelParams = [
         "quiet"
         "splash"
-        "loglevel=3"
         "systemd.show_status=auto"
         "rd.systemd.show_status=auto"
         "rd.udev.log_level=3"
@@ -54,7 +52,6 @@ in
 
       plymouth = {
         enable = true;
-        theme = "bgrt";
       };
     };
   };
