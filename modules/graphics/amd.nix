@@ -15,7 +15,6 @@ in
     services.xserver.videoDrivers = [ "amdgpu" ];
 
     hardware.graphics = {
-      enable = true;
       enable32Bit = true; # Steam, Wine, jeux 32 bits
 
       extraPackages = with pkgs; [

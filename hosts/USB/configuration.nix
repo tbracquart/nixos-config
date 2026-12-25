@@ -33,12 +33,8 @@
   my.virtualisation.libvirt.enable = true;
   my.virtualisation.libvirt.user = myConfig.username;
 
-  # Firmwares redistribuables pour démarrer sur des machines variées.
-  hardware.enableRedistributableFirmware = true;
-
   # Graphiques portables Intel, AMD et NVIDIA libre via Mesa.
   hardware.graphics = {
-    enable = true;
     enable32Bit = true;
 
     extraPackages = with pkgs; [
