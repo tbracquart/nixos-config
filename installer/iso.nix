@@ -22,9 +22,6 @@
 
   # Outils nécessaires aux prochaines étapes de l'installateur personnalisé.
   environment.systemPackages = with pkgs; [
-    git
     nixos-facter
-    parted
-    util-linux
   ];
 }
