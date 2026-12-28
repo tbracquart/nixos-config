@@ -14,11 +14,12 @@
   - changed-files:
       - any-glob-to-any-file: 'modules/desktop/**'
       - any-glob-to-any-file: 'users/*/dotfiles/**'
+      - any-glob-to-any-file: 'users/*/base/desktop/**'
 
 "area: shell":
   - changed-files:
       - any-glob-to-any-file: 'common/system/shell.nix'
-      - any-glob-to-any-file: 'users/*/base/*fish*'
+      - any-glob-to-any-file: 'users/*/base/programs/fish.nix'
 
 "area: secrets":
   - changed-files:
