@@ -30,9 +30,10 @@ permissions: {}
 
 jobs:
   # Keep the reusable job itself conditional instead of conditionally invoking
-  # the reusable workflow. This preserves the required `build-<host> / build`
-  # check while letting GitHub skip the runner entirely for unaffected hosts.
+  # the reusable workflow. The displayed name is the host, so checks read
+  # `build-<host> / <host>` while letting GitHub skip the runner entirely for unaffected hosts.
   build:
+    name: ${{ inputs.host }}
     if: inputs.should-build
     permissions:
       contents: read
