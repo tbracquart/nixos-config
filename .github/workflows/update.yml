@@ -59,8 +59,46 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  build-hosts:
+  prebuild-inputs:
     needs: update
+    if: needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restaurer le flake.lock mis à jour
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flake-lock
+
+      - uses: ./.github/actions/setup-nix-cachix
+        with:
+          github-access-token: ${{ github.token }}
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      # Les paquets coûteux viennent des inputs (Umbriel, Luciole, ...).
+      # Les builder une fois ici, avec push Cachix, évite que chaque host
+      # les recompile en parallèle sur un runner vierge.
+      - name: Build des paquets par défaut des inputs
+        run: |
+          set -eux
+          inputs=$(python3 -c "import json; print(' '.join(json.load(open('flake.lock'))['nodes']['root']['inputs']))")
+          for input in $inputs; do
+            if nix eval --inputs-from . --raw "$input#packages.x86_64-linux" --apply 'p: if p ? default then "yes" else "no"' 2>/dev/null | grep -qx yes; then
+              echo "Build du paquet par défaut de l'input $input"
+              nix build --inputs-from . "$input#packages.x86_64-linux.default" --no-link --no-update-lock-file --print-build-logs --accept-flake-config
+            else
+              echo "Input $input sans paquet par défaut, ignoré"
+            fi
+          done
+
+  build-hosts:
+    needs: [update, prebuild-inputs]
     if: needs.update.outputs.changed == 'true'
     permissions:
       contents: read
@@ -77,10 +115,11 @@ jobs:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
   open-pr:
-    needs: [update, build-hosts]
+    needs: [update, prebuild-inputs, build-hosts]
     if: >-
       always() &&
       needs.update.outputs.changed == 'true' &&
+      (needs.prebuild-inputs.result == 'success' || needs.prebuild-inputs.result == 'skipped') &&
       (needs.build-hosts.result == 'success' || needs.build-hosts.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 10
