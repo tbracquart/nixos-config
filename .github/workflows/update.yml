@@ -88,15 +88,15 @@ jobs:
         id: list
         run: |
           set -eux
-          selected=""
+          selected=()
           for input in $(python3 -c "import json; print(' '.join(json.load(open('flake.lock'))['nodes']['root']['inputs']))"); do
             if nix eval --inputs-from . --raw "$input#packages.x86_64-linux" --apply 'p: if p ? default then "yes" else "no"' 2>/dev/null | grep -qx yes; then
-              selected="$selected $input"
+              selected+=("$input")
             else
               echo "Input $input sans paquet par défaut, ignoré"
             fi
           done
-          echo "inputs=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1:]))" $selected)" >> "$GITHUB_OUTPUT"
+          echo "inputs=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1:]))" "${selected[@]}")" >> "$GITHUB_OUTPUT"
 
   prebuild-inputs:
     needs: [update, list-inputs]
