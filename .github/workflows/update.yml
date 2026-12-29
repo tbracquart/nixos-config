@@ -128,7 +128,7 @@ jobs:
       # Un job par input, en parallèle : la phase dure le temps de
       # l'input le plus lent, pas la somme de tous.
       - name: Build du paquet par défaut de l'input ${{ matrix.input }}
-      env:
+        env:
           INPUT: ${{ matrix.input }}
         run: |
           set -eux
