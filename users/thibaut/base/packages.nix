@@ -16,7 +16,9 @@
     ripgrep
     tree
     udiskie
-    ytmdesktop
+    # ytmdesktop : retiré temporairement le 29 décembre 2026, le paquet
+    # ne compile plus sur nixos-unstable (installPhase). À remettre
+    # quand il recompile.
   ]) ++ [
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.freesmlauncher.packages.${pkgs.stdenv.hostPlatform.system}.default
