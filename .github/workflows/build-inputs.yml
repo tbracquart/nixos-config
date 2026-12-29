@@ -1,0 +1,83 @@
+name: Build inputs (reusable)
+
+on:
+  workflow_call:
+    secrets:
+      CACHIX_AUTH_TOKEN:
+        required: false
+
+permissions: {}
+
+jobs:
+  list:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      inputs: ${{ steps.list.outputs.inputs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restaurer le flake.lock mis à jour
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flake-lock
+
+      - uses: $/.github/actions/setup-nix-cachix
+        with:
+          github-access-token: ${{ github.token }}
+
+      # Liste dynamique : aucun nom d'input en dur, la matrice suit le
+      # flake.lock. Un input ajouté ou supprimé est pris en compte seul.
+      - name: Lister les inputs avec un paquet par défaut
+        id: list
+        run: |
+          set -eux
+          selected=()
+          for input in $(python3 -c "import json; print(' '.join(json.load(open('flake.lock'))['nodes']['root']['inputs']))"); do
+            if nix eval --inputs-from . --raw "$input#packages.x86_64-linux" --apply 'p: if p ? default then "yes" else "no"' 2>/dev/null | grep -qx yes; then
+              selected+=("$input")
+            else
+              echo "Input $input sans paquet par défaut, ignoré"
+            fi
+          done
+          echo "inputs=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1:]))" "${selected[@]}")" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: build (${{ matrix.input }})
+    needs: list
+    if: needs.list.outputs.inputs != '[]'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        input: ${{ fromJSON(needs.list.outputs.inputs) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Restaurer le flake.lock mis à jour
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: flake-lock
+
+      - uses: $/.github/actions/setup-nix-cachix
+        with:
+          github-access-token: ${{ github.token }}
+          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      # Un job par input, en parallèle : la phase dure le temps de
+      # l'input le plus lent, pas la somme de tous.
+      - name: Build du paquet par défaut de l'input ${{ matrix.input }}
+        env:
+          INPUT: ${{ matrix.input }}
+        run: |
+          set -eux
+          nix build --inputs-from . "$INPUT#packages.x86_64-linux.default" --no-link --no-update-lock-file --print-build-logs --accept-flake-config

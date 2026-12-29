@@ -59,29 +59,36 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  build-hosts:
+  inputs:
     needs: update
     if: needs.update.outputs.changed == 'true'
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        host: ${{ fromJSON(needs.update.outputs.build-hosts) }}
-    uses: ./.github/workflows/build-host.yml
+    uses: $/.github/workflows/build-inputs.yml
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+  hosts:
+    needs: [update, inputs]
+    if: >-
+      always() &&
+      (needs.inputs.result == 'success' || needs.inputs.result == 'skipped') &&
+      needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
+    uses: $/.github/workflows/build-hosts.yml
     with:
-      host: ${{ matrix.host }}
-      flake-lock-artifact: flake-lock
-      push-to-cachix: true
+      hosts: ${{ needs.update.outputs.build-hosts }}
     secrets:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
   open-pr:
-    needs: [update, build-hosts]
+    needs: [update, inputs, hosts]
     if: >-
       always() &&
       needs.update.outputs.changed == 'true' &&
-      (needs.build-hosts.result == 'success' || needs.build-hosts.result == 'skipped')
+      (needs.inputs.result == 'success' || needs.inputs.result == 'skipped') &&
+      (needs.hosts.result == 'success' || needs.hosts.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
