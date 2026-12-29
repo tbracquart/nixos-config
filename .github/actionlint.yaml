@@ -9,8 +9,7 @@ paths:
   .github/workflows/build-inputs.yml:
     ignore:
       - 'specifying action "\$/.+" in invalid format because ref is missing'
-      - 'reusable workflow call "\$/.+" at "uses" is not following the format'
-  .github/workflows/build-hosts.yml:
+    .github/workflows/build-hosts.yml:
     ignore:
       - 'specifying action "\$/.+" in invalid format because ref is missing'
       - 'reusable workflow call "\$/.+" at "uses" is not following the format'
