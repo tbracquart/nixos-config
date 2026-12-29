@@ -5,3 +5,9 @@ paths:
   .github/workflows/update.yml:
     ignore:
       - 'specifying action "\$/.+" in invalid format because ref is missing'
+  .github/workflows/build-inputs.yml:
+    ignore:
+      - 'specifying action "\$/.+" in invalid format because ref is missing'
+  .github/workflows/build-hosts.yml:
+    ignore:
+      - 'specifying action "\$/.+" in invalid format because ref is missing'
