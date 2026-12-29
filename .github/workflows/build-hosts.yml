@@ -1,0 +1,32 @@
+name: Build hosts (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      hosts:
+        description: 'Liste JSON des hosts NixOS à build'
+        required: true
+        type: string
+    secrets:
+      CACHIX_AUTH_TOKEN:
+        required: false
+
+permissions: {}
+
+jobs:
+  build:
+    if: inputs.hosts != '[]'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        host: ${{ fromJSON(inputs.hosts) }}
+    name: ${{ matrix.host }}
+    uses: $/.github/workflows/build-host.yml
+    with:
+      host: ${{ matrix.host }}
+      flake-lock-artifact: flake-lock
+      push-to-cachix: true
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
