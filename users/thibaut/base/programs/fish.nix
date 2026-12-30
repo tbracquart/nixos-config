@@ -102,7 +102,7 @@
       rebuild = ''
         set -l host (hostname)
         echo "🚀 Reconstruction de NixOS + Home Manager pour $host..."
-        sudo nixos-rebuild switch --flake $NIXCFG#$host
+        nh os switch $NIXCFG
         and begin
           echo "✅ Fini !"
           cd $NIXCFG
