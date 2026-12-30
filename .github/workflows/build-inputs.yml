@@ -41,7 +41,7 @@ jobs:
             let
               flake = builtins.getFlake (toString ./.);
               aUnPaquetParDefaut = nom:
-                flake.inputs.${nom} ? packages.x86_64-linux.default;
+                (builtins.getAttr nom flake.inputs) ? packages.x86_64-linux.default;
             in
             builtins.filter aUnPaquetParDefaut
               (builtins.attrNames flake.inputs)
