@@ -1,12 +1,6 @@
 name: Attacher l'ISO à une release publiée
 
 on:
-  # Les releases publiées avec le GITHUB_TOKEN ne déclenchent pas
-  # l'événement release.published : on enchaîne donc sur le workflow
-  # Release qui publie la release.
-  workflow_run:
-    workflows: ["Release"]
-    types: [completed]
   workflow_dispatch:
     inputs:
       tag:
@@ -22,7 +16,6 @@ permissions: {}
 
 jobs:
   build:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     name: Construire l'ISO versionnée
     permissions:
       contents: write
