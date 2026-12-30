@@ -89,6 +89,9 @@ CORRECTIONS_LABELS = {
     533: ([], ["type: maintenance", "semver: patch"]),
     # Deux types: garder bug.
     374: (["type: maintenance"], ["semver: patch"]),
+    # Majors décidés le 30 décembre 2026: retrait de Hyprland, rangement par rôles.
+    517: (["semver: patch"], ["semver: major"]),
+    519: (["semver: patch"], ["semver: major"]),
 }
 
 
