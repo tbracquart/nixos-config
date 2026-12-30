@@ -95,3 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.cible.outputs.tag }}
         run: gh release upload "$RELEASE_TAG" result/iso/*.iso --clobber
+      - name: Nettoyer les anciennes ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u .github/scripts/nettoyer-iso.py
