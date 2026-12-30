@@ -45,7 +45,6 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-nix-cachix
         with:
-          cachix-name: tbracquart-nixos-config
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Construire l'ISO
         run: nix build .#installer-iso --print-build-logs
