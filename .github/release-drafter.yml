@@ -67,7 +67,7 @@ template: |
 
   $CHANGES
 
-  **Journal des modifications complet** : [$PREVIOUS_TAG...$RESOLVED_TAG](https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG)
+  **Journal des modifications complet :** [$PREVIOUS_TAG...$RESOLVED_TAG](https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG)
 
 autolabeler:
   - label: 'area: ci'
