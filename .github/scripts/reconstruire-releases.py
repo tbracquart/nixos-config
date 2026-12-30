@@ -112,6 +112,7 @@ CORRECTIONS_LABELS = {
     552: ([], ["release: skip"]),
     553: ([], ["release: skip"]),
     555: ([], ["release: skip"]),
+    556: ([], ["release: skip"]),
 }
 
 
