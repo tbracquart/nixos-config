@@ -29,23 +29,26 @@ on:
 permissions: {}
 
 jobs:
-  # Keep the reusable job itself conditional instead of conditionally invoking
-  # the reusable workflow. The displayed name is `build (<host>)`, so checks read
-  # `build-<host> / build (<host>)` while letting GitHub skip the runner entirely for unaffected hosts.
+  # Le job démarre toujours, seules les étapes sont conditionnelles :
+  # un job sauté garde son nom non évalué, `build (${{ inputs.host }})`,
+  # et ne satisfait jamais le check requis `build-<host> / build (<host>)`.
   build:
     name: build (${{ inputs.host }})
-    if: inputs.should-build
     permissions:
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Build non nécessaire
+        if: ${{ !inputs.should-build }}
+        run: echo "Host ${{ inputs.host }} non affecté — build ignoré"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: inputs.should-build
         with:
           persist-credentials: false
 
       - name: Restaurer le flake.lock mis à jour
-        if: inputs.flake-lock-artifact != ''
+        if: inputs.should-build && inputs.flake-lock-artifact != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: ${{ inputs.flake-lock-artifact }}
@@ -53,11 +56,13 @@ jobs:
       # PRs from this repository may push to the shared Cachix cache. PRs from
       # forks never receive the Cachix secret and therefore remain read-only.
       - uses: ./.github/actions/setup-nix-cachix
+        if: inputs.should-build
         with:
           github-access-token: ${{ inputs.push-to-cachix && secrets.GITHUB_TOKEN || '' }}
           cachix-auth-token: ${{ inputs.push-to-cachix && secrets.CACHIX_AUTH_TOKEN || '' }}
 
       - name: Build ${{ inputs.host }}
+        if: inputs.should-build
         env:
           HOST: ${{ inputs.host }}
         run: |
