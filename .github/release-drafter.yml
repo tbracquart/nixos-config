@@ -10,28 +10,6 @@ categories:
         - 'invalid'
         - 'wontfix'
 
-  - title: '💥 Changements incompatibles'
-    when:
-      label: 'type: breaking'
-  - title: '✨ Fonctionnalités'
-    when:
-      label: 'type: feature'
-  - title: '🐛 Corrections'
-    when:
-      labels:
-        - 'type: bug'
-        - 'type: fix'
-  - title: '🔧 Maintenance'
-    when:
-      label: 'type: maintenance'
-  - title: '🛡️ Sécurité'
-    when:
-      label: 'type: security'
-  - title: '📝 Documentation'
-    when:
-      label: 'type: documentation'
-  - title: '📦 Autres changements'
-
   - type: version-resolver
     semver-increment: 'major'
     when:
@@ -58,16 +36,16 @@ categories:
   - type: version-resolver
     semver-increment: 'patch'
 
-change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE)'
+change-template: '- $CHANGE_TITLE par $CHANGE_AUTHORS dans $CHANGE_REFERENCE'
 change-title-escapes: '\\<*_&'
 no-changes-template: '- Aucun changement'
 
 template: |
-  > Cette release est publiée automatiquement après la fusion d'une pull request publiable.
-
-  ## Changements
+  ## Ce qui a changé
 
   $CHANGES
+
+  **Journal des modifications complet** : [$PREVIOUS_TAG...$RESOLVED_TAG](https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG)
 
 autolabeler:
   - label: 'area: ci'
