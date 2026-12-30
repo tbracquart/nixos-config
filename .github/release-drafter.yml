@@ -31,6 +31,7 @@ categories:
     when:
       label: 'type: documentation'
   - title: '📦 Autres changements'
+
   - type: version-resolver
     semver-increment: 'major'
     when:
