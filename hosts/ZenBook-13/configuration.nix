@@ -12,6 +12,15 @@
   networking.hostName = "ZenBook-13";
   system.stateVersion = "26.05";
 
+  # Garde de la marge pour le bureau pendant les mises à jour :
+  # 3 builds en parallèle, 2 cœurs logiques chacun, et
+  # 8 substitutions de cache simultanées au lieu de 16.
+  nix.settings = {
+    max-jobs = 3;
+    cores = 2;
+    max-substitution-jobs = 8;
+  };
+
   home-manager.users.${myConfig.username}.imports = [
     ../../users/thibaut/base
     ../../users/thibaut/variants/zenbook.nix
