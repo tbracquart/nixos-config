@@ -44,14 +44,20 @@ def api(method, path, data=None):
     if data is not None:
         body = json.dumps(data).encode()
         req.add_header("Content-Type", "application/json")
-    try:
-        with urllib.request.urlopen(req, data=body) as resp:
-            raw = resp.read()
-            return json.loads(raw) if raw else None
-    except urllib.error.HTTPError as e:
-        if e.code == 404 and method == "DELETE":
-            return None
-        raise RuntimeError(f"{method} {path}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
+    for tentative in range(6):
+        try:
+            with urllib.request.urlopen(req, data=body) as resp:
+                raw = resp.read()
+                return json.loads(raw) if raw else None
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and method == "DELETE":
+                return None
+            if e.code in (403, 429, 500, 502, 503) and tentative < 5:
+                attente = int(e.headers.get("Retry-After") or 2 ** tentative * 5)
+                print(f"HTTP {e.code} sur {method} {path}, nouvel essai dans {attente}s")
+                time.sleep(attente)
+                continue
+            raise RuntimeError(f"{method} {path}: HTTP {e.code} {e.read().decode(errors='replace')[:500]}")
 
 
 def paginate(path):
@@ -147,6 +153,11 @@ def main():
     if args.executer:
         corriger_labels()
     rows = plan()
+    if len(rows) < 400:
+        sys.exit(f"Plan anormalement court ({len(rows)} releases), abandon avant suppression")
+    tags = [row["tag"] for row in rows]
+    if len(set(tags)) != len(tags):
+        sys.exit("Tags en double dans le plan, abandon avant suppression")
     print(f"{len(rows)} releases prévues, de {rows[0]['tag']} (PR #{rows[0]['number']}) "
           f"à {rows[-1]['tag']} (PR #{rows[-1]['number']})")
     if not args.executer:
@@ -183,6 +194,11 @@ def main():
         })
         print(f"créée {row['tag']} (PR #{row['number']})")
         time.sleep(0.2)
+    finales = paginate(f"/repos/{REPO}/releases")
+    semver = [r for r in finales if re.fullmatch(r"v\d+\.\d+\.\d+", r["tag_name"])]
+    print(f"Vérification: {len(semver)} releases SemVer présentes, {len(rows)} prévues")
+    if len(semver) != len(rows):
+        sys.exit("Nombre de releases final différent du plan")
     print("Reconstruction terminée.")
 
 
