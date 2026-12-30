@@ -98,6 +98,8 @@ CORRECTIONS_LABELS = {
     # Majors décidés le 30 décembre 2026: retrait de Hyprland, rangement par rôles.
     517: (["semver: patch"], ["semver: major"]),
     519: (["semver: patch"], ["semver: major"]),
+    # La PR de reconstruction elle-même ne reçoit pas de release.
+    555: ([], ["release: skip"]),
 }
 
 
