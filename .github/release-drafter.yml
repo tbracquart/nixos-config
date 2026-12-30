@@ -10,6 +10,27 @@ categories:
         - 'invalid'
         - 'wontfix'
 
+  - title: '💥 Changements incompatibles'
+    when:
+      label: 'type: breaking'
+  - title: '✨ Fonctionnalités'
+    when:
+      label: 'type: feature'
+  - title: '🐛 Corrections'
+    when:
+      labels:
+        - 'type: bug'
+        - 'type: fix'
+  - title: '🔧 Maintenance'
+    when:
+      label: 'type: maintenance'
+  - title: '🛡️ Sécurité'
+    when:
+      label: 'type: security'
+  - title: '📝 Documentation'
+    when:
+      label: 'type: documentation'
+  - title: '📦 Autres changements'
   - type: version-resolver
     semver-increment: 'major'
     when:
