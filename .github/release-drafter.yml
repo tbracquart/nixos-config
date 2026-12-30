@@ -58,7 +58,7 @@ categories:
   - type: version-resolver
     semver-increment: 'patch'
 
-change-template: '- $CHANGE_BODY ($CHANGE_REFERENCE)'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE)'
 change-title-escapes: '\\<*_&'
 no-changes-template: '- Aucun changement'
 
