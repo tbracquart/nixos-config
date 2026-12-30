@@ -31,20 +31,23 @@ jobs:
           github-access-token: ${{ github.token }}
 
       # Liste dynamique : aucun nom d'input en dur, la matrice suit le
-      # flake.lock. Un input ajouté ou supprimé est pris en compte seul.
+      # flake.lock. Une seule évaluation pour tous les inputs, au lieu
+      # d'un nix eval par input.
       - name: Lister les inputs avec un paquet par défaut
         id: list
         run: |
           set -eux
-          selected=()
-          for input in $(python3 -c "import json; print(' '.join(json.load(open('flake.lock'))['nodes']['root']['inputs']))"); do
-            if nix eval --inputs-from . --raw "$input#packages.x86_64-linux" --apply 'p: if p ? default then "yes" else "no"' 2>/dev/null | grep -qx yes; then
-              selected+=("$input")
-            else
-              echo "Input $input sans paquet par défaut, ignoré"
-            fi
-          done
-          echo "inputs=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1:]))" "${selected[@]}")" >> "$GITHUB_OUTPUT"
+          inputs=$(nix eval --impure --json --expr '
+            let
+              flake = builtins.getFlake (toString ./.);
+              aUnPaquetParDefaut = nom:
+                (builtins.getAttr nom flake.inputs) ? packages.x86_64-linux.default;
+            in
+            builtins.filter aUnPaquetParDefaut
+              (builtins.attrNames flake.inputs)
+          ')
+          echo "Inputs avec un paquet par défaut : $inputs"
+          echo "inputs=$inputs" >> "$GITHUB_OUTPUT"
 
   build:
     name: build (${{ matrix.input }})
