@@ -18,7 +18,9 @@ categories:
       label: 'type: feature'
   - title: '🐛 Corrections'
     when:
-      label: 'type: bug'
+      labels:
+        - 'type: bug'
+        - 'type: fix'
   - title: '🔧 Maintenance'
     when:
       label: 'type: maintenance'
@@ -47,6 +49,7 @@ categories:
     when:
       labels:
         - 'type: bug'
+        - 'type: fix'
         - 'type: maintenance'
         - 'type: security'
         - 'type: documentation'

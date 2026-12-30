@@ -42,7 +42,7 @@ jobs:
               'type: feature'|'semver: minor')
                 has_minor=true
                 ;;
-              'type: bug'|'type: maintenance'|'type: security'|'type: documentation'|'dependencies'|'semver: patch')
+              'type: bug'|'type: fix'|'type: maintenance'|'type: security'|'type: documentation'|'dependencies'|'semver: patch')
                 has_patch=true
                 ;;
             esac
@@ -59,7 +59,7 @@ jobs:
           [[ "$has_patch" == true ]] && levels=$((levels + 1))
 
           if (( levels == 0 )); then
-            echo "::error::La PR doit avoir un impact SemVer explicite : type: breaking/feature/bug/maintenance/security/documentation ou semver: major/minor/patch."
+            echo "::error::La PR doit avoir un impact SemVer explicite : type: breaking/feature/bug/fix/maintenance/security/documentation ou semver: major/minor/patch."
             exit 1
           fi
 
