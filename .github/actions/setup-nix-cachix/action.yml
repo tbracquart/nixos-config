@@ -23,6 +23,10 @@ runs:
         # avec common/system/caches.nix.
         extra_nix_config: |
           experimental-features = nix-command flakes
+          # Les hosts téléchargent plusieurs Gio de closures par run :
+          # paralléliser les substitutions (défauts Nix : 16 et 25).
+          max-substitution-jobs = 128
+          http-connections = 128
           extra-substituters = https://nix-community.cachix.org https://freesmlauncher.cachix.org https://noctalia.cachix.org
           extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= freesmlauncher.cachix.org-1:Jcp5Q9wiLL+EDv8Mh7c6L9xGk+lXr7/otpKxMOuBuDs= noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4= tbracquart.cachix.org-1:eTT16nwdreuvu4yagVFB1p+PeRg8ZCZsCA8648IJCZU=
 
