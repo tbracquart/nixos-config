@@ -55,7 +55,7 @@ categories:
   - type: version-resolver
     semver-increment: 'patch'
 
-change-template: '- $BODY (#$NUMBER)'
+change-template: '- $CHANGE_BODY (#$CHANGE_NUMBER)'
 change-title-escapes: '\\<*_&'
 no-changes-template: '- Aucun changement'
 
