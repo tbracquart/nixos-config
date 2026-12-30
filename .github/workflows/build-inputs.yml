@@ -75,9 +75,12 @@ jobs:
 
       # Un job par input, en parallèle : la phase dure le temps de
       # l'input le plus lent, pas la somme de tous.
+      # Pas de --accept-flake-config : le nixConfig d'un input peut
+      # remplacer trusted-public-keys et faire ignorer notre cache.
+      # Tous les caches utiles sont déjà dans setup-nix-cachix.
       - name: Build du paquet par défaut de l'input ${{ matrix.input }}
         env:
           INPUT: ${{ matrix.input }}
         run: |
           set -eux
-          nix build --inputs-from . "$INPUT#packages.x86_64-linux.default" --no-link --no-update-lock-file --print-build-logs --accept-flake-config
+          nix build --inputs-from . "$INPUT#packages.x86_64-linux.default" --no-link --no-update-lock-file --print-build-logs
