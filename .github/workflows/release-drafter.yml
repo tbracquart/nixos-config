@@ -92,7 +92,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ needs.publish.outputs.id }}
-        run: gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" -F draft=false -f make_latest=true
+          RELEASE_TAG: ${{ needs.publish.outputs.tag }}
+        run: gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}" -F draft=false -f make_latest=true -f tag_name="${RELEASE_TAG}"
       - name: Nettoyer les anciennes ISO
         env:
           GH_TOKEN: ${{ github.token }}
