@@ -56,5 +56,6 @@ jobs:
           set -euo pipefail
           iso=$(find -L result/iso -maxdepth 1 -type f -name '*.iso' -print -quit)
           test -n "$iso"
-          sha256sum "$iso" > "$iso.sha256"
-          gh release upload "$RELEASE_TAG" "$iso" "$iso.sha256" --clobber
+          sha256="$(basename "$iso").sha256"
+          sha256sum "$iso" > "$sha256"
+          gh release upload "$RELEASE_TAG" "$iso" "$sha256" --clobber
