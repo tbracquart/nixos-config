@@ -16,8 +16,8 @@
       },
       "original": {
         "owner": "asus-linux-drivers",
-        "ref": "v7.4.0",
         "repo": "asus-numberpad-driver",
+        "rev": "58985cd1544d90d7b039a2c418282a3f5a11cd7d",
         "type": "github"
       }
     },
