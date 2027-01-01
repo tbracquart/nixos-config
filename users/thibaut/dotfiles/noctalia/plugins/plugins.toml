@@ -1,0 +1,9 @@
+[plugins]
+enabled = [
+    "avivbintangaringga/nix-monitor",
+    "aristides/udiskie",
+    "noctalia/notes",
+    "liamwh/emoji-picker",
+    "tphilippot/git_companion",
+    "nzlov/daily-wallpaper"
+]

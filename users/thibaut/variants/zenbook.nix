@@ -1,17 +1,34 @@
 { config, pkgs, ... }:
 
+let
+  # Entrées de la configuration Noctalia à lier dans ~/.config/noctalia :
+  # les dossiers de thème et les fichiers seuls.
+  noctaliaEntries = [
+    "bar"
+    "config.toml"
+    "desktop"
+    "lockscreen"
+    "plugins"
+    "shell.toml"
+    "system"
+    "theme.toml"
+  ];
+in
 {
-  home.file.".config/noctalia/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.my.flakePath}/users/thibaut/dotfiles/noctalia/config.toml";
-
-  home.file.".config/noctalia/sections".source =
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.my.flakePath}/users/thibaut/dotfiles/noctalia/sections";
-
-  home.file.".config/umbriel/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.my.flakePath}/users/thibaut/dotfiles/umbriel-config.toml";
+  home.file =
+    builtins.listToAttrs (
+      map (entry: {
+        name = ".config/noctalia/${entry}";
+        value.source =
+          config.lib.file.mkOutOfStoreSymlink
+            "${config.my.flakePath}/users/thibaut/dotfiles/noctalia/${entry}";
+      }) noctaliaEntries
+    )
+    // {
+      ".config/umbriel/config.toml".source =
+        config.lib.file.mkOutOfStoreSymlink
+          "${config.my.flakePath}/users/thibaut/dotfiles/umbriel-config.toml";
+    };
 
   systemd.user.services.noctalia-power-inhibit = {
     Unit = {

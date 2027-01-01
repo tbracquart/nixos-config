@@ -1,0 +1,8 @@
+[dock]
+active_monitor_only = true
+background_opacity = 0.6
+enabled = true
+pinned = [ "firefox", "dev.noctalia.luciole", "Alacritty", "Helix", "fresh-editor", "firefox.webapp-e6764fec-2ff6-4b9e-9500-cf8a26cc4e92" ]
+reserve_space = false
+show_dots = true
+smart_auto_hide = true

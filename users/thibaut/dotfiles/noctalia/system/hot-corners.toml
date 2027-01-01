@@ -1,0 +1,5 @@
+[hot_corners.top_left]
+action = "launcher"
+
+[hot_corners.top_right]
+action = "window_switcher"

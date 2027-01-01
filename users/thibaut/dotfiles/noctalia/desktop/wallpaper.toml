@@ -1,0 +1,9 @@
+[wallpaper]
+directory = "~/Images/Fonds d'écran"
+transition_on_startup = true
+
+    [[wallpaper.favorite]]
+    palette_source = "wallpaper"
+    path = "~/Images/Fonds d'écran/wp12329556-nixos-wallpapers.png"
+    theme_mode = "auto"
+    wallpaper_scheme = "vibrant"
