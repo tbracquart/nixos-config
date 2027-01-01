@@ -3,7 +3,11 @@
 {
   home.file.".config/noctalia/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink
-      "${config.my.flakePath}/users/thibaut/dotfiles/noctalia-config.toml";
+      "${config.my.flakePath}/users/thibaut/dotfiles/noctalia/config.toml";
+
+  home.file.".config/noctalia/sections".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.my.flakePath}/users/thibaut/dotfiles/noctalia/sections";
 
   home.file.".config/umbriel/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink

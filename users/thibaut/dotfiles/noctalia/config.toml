@@ -1,0 +1,8 @@
+# Configuration Noctalia de Thibaut, découpée en sections.
+# Ce fichier ne contient que les imports : chaque section vit dans sections/.
+# Les réglages modifiés par l'interface graphique restent dans
+# ~/.local/state/noctalia/settings.toml et gagnent sur ces fichiers.
+
+[include]
+autoload = false
+files = ["sections/"]

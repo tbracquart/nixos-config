@@ -1,0 +1,20 @@
+[plugin_settings."avivbintangaringga/nix-monitor"]
+clean_command = "sudo nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 14d && sudo nix store gc"
+optimize_command = "sudo nix store optimise -vv"
+update_command = "git -C ~/nixos-config pull --ff-only && sudo nixos-rebuild switch --flake ~/nixos-config"
+
+[plugin_settings."nzlov/daily-wallpaper"]
+locale = "fr-FR"
+
+[plugin_settings."tphilippot/git_companion"]
+repo = "tbracquart/nixos-config"
+
+[plugins]
+enabled = [
+    "avivbintangaringga/nix-monitor",
+    "aristides/udiskie",
+    "noctalia/notes",
+    "liamwh/emoji-picker",
+    "tphilippot/git_companion",
+    "nzlov/daily-wallpaper"
+]
