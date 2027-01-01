@@ -7,6 +7,11 @@ updates:
     open-pull-requests-limit: 10
     cooldown:
       default-days: 7
+    labels:
+      - "dependencies"
+      - "github_actions"
+      - "type: maintenance"
+      - "area: ci"
     groups:
       github-actions:
         patterns:
