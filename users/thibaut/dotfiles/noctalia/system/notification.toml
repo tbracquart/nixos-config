@@ -1,0 +1,4 @@
+[notification]
+background_opacity = 0.6
+keep_dismissed_in_history = false
+position = "top_center"

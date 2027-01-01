@@ -1,0 +1,4 @@
+[lockscreen]
+allow_empty_password = true
+blur_intensity = 0.3
+blurred_desktop = true

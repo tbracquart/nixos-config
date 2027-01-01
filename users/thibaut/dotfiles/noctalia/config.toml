@@ -1,0 +1,17 @@
+# Configuration Noctalia de Thibaut : un fichier par élément,
+# regroupés par thème dans les dossiers ci-dessous.
+# Ce fichier ne contient que les imports.
+# Les réglages modifiés par l'interface graphique restent dans
+# ~/.local/state/noctalia/settings.toml et gagnent sur ces fichiers.
+
+[include]
+autoload = false
+files = [
+  "bar/",
+  "desktop/",
+  "lockscreen/",
+  "plugins/",
+  "system/",
+  "shell.toml",
+  "theme.toml",
+]

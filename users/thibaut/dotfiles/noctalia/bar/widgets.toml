@@ -1,0 +1,41 @@
+[widget.battery]
+show_label = false
+
+[widget.brightness]
+show_label = false
+
+[widget.clock]
+format = "{:%H:%M | %x}"
+timezone = "Europe/Paris"
+
+[widget.media]
+hide_when_no_media = true
+
+[widget.network]
+show_label = false
+
+[widget.nix-monitor]
+type = "avivbintangaringga/nix-monitor:nix-monitor"
+
+[widget.notes]
+type = "noctalia/notes:notes"
+
+[widget.notifications]
+hide_when_no_unread = true
+
+[widget.status]
+hide_when_empty = true
+type = "aristides/udiskie:status"
+
+[widget.volume]
+show_label = false
+
+[widget.widget]
+type = "tphilippot/git_companion:widget"
+
+[widget.widget_2]
+type = "nzlov/daily-wallpaper:widget"
+
+[widget.workspaces]
+hide_when_empty = true
+style = "focus_hint"
