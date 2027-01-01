@@ -31,6 +31,7 @@
     defaultConfig.main = {
       activation_time = "0.25";
       default_backlight_level = "0x41";
+      backlight_levels = "0x41,0x44,0x48";
       enabled_touchpad_pointer = "0";
     };
   };

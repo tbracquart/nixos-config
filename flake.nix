@@ -3,7 +3,7 @@
 
   inputs = {
     asus-numberpad-driver = {
-      url = "github:asus-linux-drivers/asus-numberpad-driver/v7.4.0";
+      url = "github:asus-linux-drivers/asus-numberpad-driver/58985cd1544d90d7b039a2c418282a3f5a11cd7d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
