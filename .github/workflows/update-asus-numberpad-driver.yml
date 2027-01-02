@@ -32,11 +32,14 @@ jobs:
       - name: Récupérer la dernière release stable
         id: release
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
 
           latest_tag=$(curl --fail --silent --show-error --location \
             -H 'Accept: application/vnd.github+json' \
+            -H "Authorization: Bearer $GH_TOKEN" \
             https://api.github.com/repos/asus-linux-drivers/asus-numberpad-driver/releases/latest \
             | jq --exit-status --raw-output '.tag_name')
 
@@ -60,6 +63,21 @@ jobs:
           if [[ "$current_tag" == "$latest_tag" ]]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Le pilote est déjà sur la dernière release ($latest_tag)."
+            exit 0
+          fi
+
+          # Ne jamais rétrograder : si l'épinglage actuel (par exemple un
+          # commit plus récent que la dernière release) n'est pas en retard
+          # sur le dernier tag, il n'y a rien à mettre à jour.
+          compare_status=$(curl --fail --silent --show-error --location \
+            -H 'Accept: application/vnd.github+json' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/asus-linux-drivers/asus-numberpad-driver/compare/$latest_tag...$current_tag" \
+            | jq --exit-status --raw-output '.status')
+
+          if [[ "$compare_status" != "behind" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "L'épinglage actuel ($current_tag) n'est pas en retard sur la dernière release ($latest_tag) : statut $compare_status, aucune mise à jour proposée."
             exit 0
           fi
 
